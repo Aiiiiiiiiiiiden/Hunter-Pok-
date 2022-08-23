@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="RadioCanada-SemiBold.ttf">
+            <string>RadioCanada-SemiBold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="ingredientCollectionCell" id="gTV-IL-0wX" customClass="IngredientCollectionViewCell" customModule="HunterPoke" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="395" height="163"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="395" height="163"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="h3E-BH-qsb">
+                        <rect key="frame" x="0.0" y="0.0" width="395" height="163"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dummy_salmon" translatesAutoresizingMaskIntoConstraints="NO" id="KD4-Cs-ALu">
+                                <rect key="frame" x="15" y="15" width="133" height="133"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="KD4-Cs-ALu" secondAttribute="height" multiplier="1:1" id="vBK-oN-Nh3"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                        <real key="value" value="10"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                        <real key="value" value="2"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                        <color key="value" systemColor="systemGray5Color"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Salmon" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4Jh-5V-rqk">
+                                <rect key="frame" x="163" y="69.5" width="192" height="24.5"/>
+                                <fontDescription key="fontDescription" name="RadioCanada-SemiBold" family="Radio Canada" pointSize="20"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="rqL-U0-sqJ">
+                                <rect key="frame" x="365" y="67" width="20" height="29.5"/>
+                                <color key="tintColor" systemColor="systemGray2Color"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="20" id="pmx-EV-3zH"/>
+                                </constraints>
+                                <imageReference key="image" image="chevron.right" catalog="system" symbolScale="default"/>
+                                <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="default" weight="regular"/>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" name="Background Color"/>
+                        <constraints>
+                            <constraint firstItem="rqL-U0-sqJ" firstAttribute="leading" secondItem="4Jh-5V-rqk" secondAttribute="trailing" constant="10" id="MK4-b7-Gk0"/>
+                            <constraint firstItem="KD4-Cs-ALu" firstAttribute="top" secondItem="h3E-BH-qsb" secondAttribute="top" constant="15" id="N46-eN-WOk"/>
+                            <constraint firstAttribute="trailing" secondItem="rqL-U0-sqJ" secondAttribute="trailing" constant="10" id="ZQY-hy-Pns"/>
+                            <constraint firstItem="rqL-U0-sqJ" firstAttribute="centerY" secondItem="h3E-BH-qsb" secondAttribute="centerY" id="aES-d6-lzR"/>
+                            <constraint firstItem="4Jh-5V-rqk" firstAttribute="centerY" secondItem="h3E-BH-qsb" secondAttribute="centerY" id="b6N-h6-hUP"/>
+                            <constraint firstAttribute="bottom" secondItem="KD4-Cs-ALu" secondAttribute="bottom" constant="15" id="sDE-Lu-Iop"/>
+                            <constraint firstItem="4Jh-5V-rqk" firstAttribute="leading" secondItem="KD4-Cs-ALu" secondAttribute="trailing" constant="15" id="to4-F9-zg8"/>
+                            <constraint firstItem="KD4-Cs-ALu" firstAttribute="leading" secondItem="h3E-BH-qsb" secondAttribute="leading" constant="15" id="uNt-0D-L4n"/>
+                            <constraint firstItem="rqL-U0-sqJ" firstAttribute="height" secondItem="h3E-BH-qsb" secondAttribute="height" multiplier="0.2" id="vs2-F8-8x6"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                <real key="value" value="15"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstItem="h3E-BH-qsb" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="3ds-mM-Jz3"/>
+                <constraint firstItem="h3E-BH-qsb" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="DzM-u4-ybc"/>
+                <constraint firstAttribute="trailing" secondItem="h3E-BH-qsb" secondAttribute="trailing" id="lXQ-TC-PYT"/>
+                <constraint firstAttribute="bottom" secondItem="h3E-BH-qsb" secondAttribute="bottom" id="lfZ-rv-COY"/>
+            </constraints>
+            <size key="customSize" width="395" height="163"/>
+            <connections>
+                <outlet property="containerView" destination="h3E-BH-qsb" id="KCq-GY-uib"/>
+                <outlet property="ingredientImageView" destination="KD4-Cs-ALu" id="aaV-om-lhd"/>
+                <outlet property="ingredientName" destination="4Jh-5V-rqk" id="jcf-cm-CcP"/>
+            </connections>
+            <point key="canvasLocation" x="380.43478260869568" y="118.19196428571428"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="chevron.right" catalog="system" width="96" height="128"/>
+        <image name="dummy_salmon" width="612" height="448"/>
+        <namedColor name="Background Color">
+            <color red="0.97647058823529409" green="0.97647058823529409" blue="0.97647058823529409" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemGray2Color">
+            <color red="0.68235294117647061" green="0.68235294117647061" blue="0.69803921568627447" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGray5Color">
+            <color red="0.89803921568627454" green="0.89803921568627454" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

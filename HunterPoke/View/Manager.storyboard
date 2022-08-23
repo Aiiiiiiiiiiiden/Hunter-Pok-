@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="ipad11_0rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="FredokaOne-Regular.otf">
+            <string>FredokaOne-Regular</string>
+        </array>
+        <array key="RadioCanada-Bold.ttf">
+            <string>RadioCanada-Bold</string>
+        </array>
+    </customFonts>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController id="Y6W-OH-hqX" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="834" height="1194"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="a1I-ME-9WH">
+                                <rect key="frame" x="0.0" y="24" width="834" height="170"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo" translatesAutoresizingMaskIntoConstraints="NO" id="z4W-Ze-73G">
+                                        <rect key="frame" x="714" y="45" width="80" height="80"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="80" id="0Tv-Ce-xQM"/>
+                                            <constraint firstAttribute="width" secondItem="z4W-Ze-73G" secondAttribute="height" multiplier="1:1" id="E4D-lf-cgq"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="boolean" keyPath="circleShape" value="YES"/>
+                                            <userDefinedRuntimeAttribute type="boolean" keyPath="isCircle" value="YES"/>
+                                        </userDefinedRuntimeAttributes>
+                                    </imageView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="r7H-wV-cVA">
+                                        <rect key="frame" x="40" y="40" width="624" height="90"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="v6B-e8-Kwl">
+                                                <rect key="frame" x="0.0" y="0.0" width="212.5" height="35"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="251" text="HUNTER" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="20" translatesAutoresizingMaskIntoConstraints="NO" id="9vd-s3-mpI">
+                                                        <rect key="frame" x="0.0" y="0.0" width="121.5" height="35"/>
+                                                        <fontDescription key="fontDescription" name="FredokaOne-Regular" family="Fredoka One" pointSize="30"/>
+                                                        <color key="textColor" name="Primary"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="POKÉ" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xy9-IK-G9a">
+                                                        <rect key="frame" x="131.5" y="0.0" width="81" height="35"/>
+                                                        <fontDescription key="fontDescription" name="FredokaOne-Regular" family="Fredoka One" pointSize="30"/>
+                                                        <color key="textColor" systemColor="systemMintColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Emquartier Branch" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="20" translatesAutoresizingMaskIntoConstraints="NO" id="5on-fI-Zex">
+                                                <rect key="frame" x="0.0" y="36" width="385.5" height="54"/>
+                                                <fontDescription key="fontDescription" name="RadioCanada-Bold" family="Radio Canada" pointSize="46"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MHU-vf-vFc">
+                                        <rect key="frame" x="40" y="165" width="100" height="5"/>
+                                        <color key="backgroundColor" name="Primary"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="5" id="4gL-Su-dcr"/>
+                                            <constraint firstAttribute="width" constant="100" id="4xY-o6-w3V"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                <real key="value" value="2.5"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" name="Background Color"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="170" id="53q-4a-qlQ"/>
+                                    <constraint firstAttribute="trailing" secondItem="z4W-Ze-73G" secondAttribute="trailing" constant="40" id="8do-QE-Q0T"/>
+                                    <constraint firstItem="z4W-Ze-73G" firstAttribute="centerY" secondItem="a1I-ME-9WH" secondAttribute="centerY" id="Leb-bU-OE8"/>
+                                    <constraint firstItem="r7H-wV-cVA" firstAttribute="centerY" secondItem="a1I-ME-9WH" secondAttribute="centerY" id="SeB-tu-hNb"/>
+                                    <constraint firstItem="z4W-Ze-73G" firstAttribute="leading" secondItem="r7H-wV-cVA" secondAttribute="trailing" constant="50" id="q6M-Br-Dac"/>
+                                    <constraint firstItem="r7H-wV-cVA" firstAttribute="leading" secondItem="a1I-ME-9WH" secondAttribute="leading" constant="40" id="vL7-gi-pWj"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" name="Background Color"/>
+                        <constraints>
+                            <constraint firstItem="a1I-ME-9WH" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="9Pu-A0-F7U"/>
+                            <constraint firstItem="a1I-ME-9WH" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="doa-Se-NB6"/>
+                            <constraint firstItem="a1I-ME-9WH" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="jrJ-e9-cva"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="16" y="62"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="logo" width="958" height="958"/>
+        <namedColor name="Background Color">
+            <color red="0.97600001096725464" green="0.97600001096725464" blue="0.97600001096725464" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Primary">
+            <color red="0.86799997091293335" green="0.39300000667572021" blue="0.35699999332427979" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <systemColor name="systemMintColor">
+            <color red="0.0" green="0.78039215689999997" blue="0.74509803919999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

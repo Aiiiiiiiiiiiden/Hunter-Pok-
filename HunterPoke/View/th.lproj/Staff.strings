@@ -1,0 +1,27 @@
+
+/* Class = "UILabel"; text = "POKÉ"; ObjectID = "0cC-si-wki"; */
+"0cC-si-wki.text" = "POKÉ";
+
+/* Class = "UILabel"; text = "Username"; ObjectID = "2EZ-ST-qtj"; */
+"2EZ-ST-qtj.text" = "ชื่อผู้ใช้";
+
+/* Class = "UILabel"; text = "HUNTER"; ObjectID = "3jH-t5-rCX"; */
+"3jH-t5-rCX.text" = "HUNTER";
+
+/* Class = "UILabel"; text = "Password"; ObjectID = "FwY-ch-2BV"; */
+"FwY-ch-2BV.text" = "รหัสผ่าน";
+
+/* Class = "UIButton"; configuration.title = "Forget Password?"; ObjectID = "IUa-Ko-2d5"; */
+"IUa-Ko-2d5.configuration.title" = "ลืมรหัสผ่าน?";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "IUa-Ko-2d5"; */
+"IUa-Ko-2d5.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Sign In"; ObjectID = "Tna-vv-NTG"; */
+"Tna-vv-NTG.configuration.title" = "เข้าสู่ระบบ";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "Tna-vv-NTG"; */
+"Tna-vv-NTG.normalTitle" = "Button";
+
+/* Class = "UILabel"; text = "Sign in to"; ObjectID = "yEn-NC-Cus"; */
+"yEn-NC-Cus.text" = "ลงชื่อเข้าใช้";
