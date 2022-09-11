@@ -21,6 +21,14 @@
 		5D576C802844CB72008021FB /* ActionTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5D576C7E2844CB72008021FB /* ActionTableViewCell.xib */; };
 		5D62D67E2834A0D800A6985A /* FavoriteCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D62D67C2834A0D800A6985A /* FavoriteCollectionViewCell.swift */; };
 		5D62D67F2834A0D800A6985A /* FavoriteCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5D62D67D2834A0D800A6985A /* FavoriteCollectionViewCell.xib */; };
+		5D6398D928CB4C7E0078BF83 /* Group.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6398D828CB4C7E0078BF83 /* Group.swift */; };
+		5D6398DB28CB83330078BF83 /* Ingredient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6398DA28CB83330078BF83 /* Ingredient.swift */; };
+		5D6398DD28CB91800078BF83 /* Branch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6398DC28CB91800078BF83 /* Branch.swift */; };
+		5D6398DF28CB929C0078BF83 /* RawMaterial_Records.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6398DE28CB929C0078BF83 /* RawMaterial_Records.swift */; };
+		5D6398E128CB9A0B0078BF83 /* Supplier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6398E028CB9A0B0078BF83 /* Supplier.swift */; };
+		5D6398E328CB9C130078BF83 /* Preparation_Records.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6398E228CB9C130078BF83 /* Preparation_Records.swift */; };
+		5D6398E528CC98D40078BF83 /* Preparation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6398E428CC98D40078BF83 /* Preparation.swift */; };
+		5D6398E728CDA3A70078BF83 /* NewGroupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6398E628CDA3A70078BF83 /* NewGroupViewController.swift */; };
 		5D696BDC28570AC300A3E2C9 /* IngredientActionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D696BDB28570AC300A3E2C9 /* IngredientActionsViewController.swift */; };
 		5D7ABB3C2855EB1F008E6630 /* AddViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D7ABB3B2855EB1F008E6630 /* AddViewController.swift */; };
 		5D80AD2328351972005059B1 /* DashboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D80AD2228351972005059B1 /* DashboardViewController.swift */; };
@@ -28,6 +36,7 @@
 		5D8797A1283B448C00B41C6E /* IngredientsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D8797A0283B448C00B41C6E /* IngredientsViewController.swift */; };
 		5D8797A4283B834500B41C6E /* IngredientCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D8797A2283B834500B41C6E /* IngredientCollectionViewCell.swift */; };
 		5D8797A5283B834500B41C6E /* IngredientCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5D8797A3283B834500B41C6E /* IngredientCollectionViewCell.xib */; };
+		5D94DB1728B6AB9900983C8F /* GroupView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5D94DB1628B6AB9900983C8F /* GroupView.xib */; };
 		5DB51FDE282E5F6D0013585E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB51FDD282E5F6D0013585E /* AppDelegate.swift */; };
 		5DB51FE0282E5F6D0013585E /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB51FDF282E5F6D0013585E /* SceneDelegate.swift */; };
 		5DB51FE2282E5F6D0013585E /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB51FE1282E5F6D0013585E /* ViewController.swift */; };
@@ -52,11 +61,17 @@
 		5DD111152853035800E82D37 /* K.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DD111142853035800E82D37 /* K.swift */; };
 		5DD111172853200A00E82D37 /* SegueFromRight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DD111162853200A00E82D37 /* SegueFromRight.swift */; };
 		5DDB67E8285757A4009B97C3 /* IngredientSearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DDB67E7285757A4009B97C3 /* IngredientSearchBar.swift */; };
+		5DDCD8C828CE3B420020321F /* CustomTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DDCD8C728CE3B420020321F /* CustomTextField.swift */; };
+		5DE1F62528BD2D990012CDDA /* Setting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE1F62428BD2D990012CDDA /* Setting.swift */; };
 		5DE51779285343B200A1D0DC /* AddPreparationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE51777285343B200A1D0DC /* AddPreparationViewController.swift */; };
 		5DE5177A285343B200A1D0DC /* AddPreparationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5DE51778285343B200A1D0DC /* AddPreparationViewController.xib */; };
 		5DE5177C2854521D00A1D0DC /* RecordProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE5177B2854521D00A1D0DC /* RecordProtocol.swift */; };
 		5DE5177E2854539B00A1D0DC /* CircleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE5177D2854539B00A1D0DC /* CircleButton.swift */; };
 		5DE62C9628503A3100E5139A /* LabelSwitch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE62C9528503A3100E5139A /* LabelSwitch.swift */; };
+		5DE69B4028B789B400F773B1 /* IngredientUnitCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE69B3E28B789B400F773B1 /* IngredientUnitCollectionViewCell.swift */; };
+		5DE69B4128B789B400F773B1 /* IngredientUnitCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5DE69B3F28B789B400F773B1 /* IngredientUnitCollectionViewCell.xib */; };
+		5DE69B4328B790DB00F773B1 /* GroupsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE69B4228B790DB00F773B1 /* GroupsViewController.swift */; };
+		5DE69B4528B7A19200F773B1 /* GroupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE69B4428B7A19200F773B1 /* GroupView.swift */; };
 		5DF38B9E28881BFE00CB62FD /* Manager.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5DF38B9D28881BFE00CB62FD /* Manager.storyboard */; };
 		EA98F0BFA908CBCB2BF7C217 /* Pods_HunterPoke.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CCAD9A1A19E97A44843B2BE7 /* Pods_HunterPoke.framework */; };
 /* End PBXBuildFile section */
@@ -77,6 +92,14 @@
 		5D576C7E2844CB72008021FB /* ActionTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ActionTableViewCell.xib; sourceTree = "<group>"; };
 		5D62D67C2834A0D800A6985A /* FavoriteCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteCollectionViewCell.swift; sourceTree = "<group>"; };
 		5D62D67D2834A0D800A6985A /* FavoriteCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FavoriteCollectionViewCell.xib; sourceTree = "<group>"; };
+		5D6398D828CB4C7E0078BF83 /* Group.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Group.swift; sourceTree = "<group>"; };
+		5D6398DA28CB83330078BF83 /* Ingredient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ingredient.swift; sourceTree = "<group>"; };
+		5D6398DC28CB91800078BF83 /* Branch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Branch.swift; sourceTree = "<group>"; };
+		5D6398DE28CB929C0078BF83 /* RawMaterial_Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RawMaterial_Records.swift; sourceTree = "<group>"; };
+		5D6398E028CB9A0B0078BF83 /* Supplier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Supplier.swift; sourceTree = "<group>"; };
+		5D6398E228CB9C130078BF83 /* Preparation_Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preparation_Records.swift; sourceTree = "<group>"; };
+		5D6398E428CC98D40078BF83 /* Preparation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preparation.swift; sourceTree = "<group>"; };
+		5D6398E628CDA3A70078BF83 /* NewGroupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewGroupViewController.swift; sourceTree = "<group>"; };
 		5D696BDB28570AC300A3E2C9 /* IngredientActionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientActionsViewController.swift; sourceTree = "<group>"; };
 		5D7ABB3B2855EB1F008E6630 /* AddViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddViewController.swift; sourceTree = "<group>"; };
 		5D80AD2228351972005059B1 /* DashboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewController.swift; sourceTree = "<group>"; };
@@ -84,6 +107,7 @@
 		5D8797A0283B448C00B41C6E /* IngredientsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientsViewController.swift; sourceTree = "<group>"; };
 		5D8797A2283B834500B41C6E /* IngredientCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientCollectionViewCell.swift; sourceTree = "<group>"; };
 		5D8797A3283B834500B41C6E /* IngredientCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = IngredientCollectionViewCell.xib; sourceTree = "<group>"; };
+		5D94DB1628B6AB9900983C8F /* GroupView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GroupView.xib; sourceTree = "<group>"; };
 		5DB51FDA282E5F6D0013585E /* HunterPoke.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HunterPoke.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5DB51FDD282E5F6D0013585E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		5DB51FDF282E5F6D0013585E /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -111,11 +135,17 @@
 		5DD111142853035800E82D37 /* K.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = K.swift; sourceTree = "<group>"; };
 		5DD111162853200A00E82D37 /* SegueFromRight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegueFromRight.swift; sourceTree = "<group>"; };
 		5DDB67E7285757A4009B97C3 /* IngredientSearchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientSearchBar.swift; sourceTree = "<group>"; };
+		5DDCD8C728CE3B420020321F /* CustomTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTextField.swift; sourceTree = "<group>"; };
+		5DE1F62428BD2D990012CDDA /* Setting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Setting.swift; sourceTree = "<group>"; };
 		5DE51777285343B200A1D0DC /* AddPreparationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPreparationViewController.swift; sourceTree = "<group>"; };
 		5DE51778285343B200A1D0DC /* AddPreparationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddPreparationViewController.xib; sourceTree = "<group>"; };
 		5DE5177B2854521D00A1D0DC /* RecordProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordProtocol.swift; sourceTree = "<group>"; };
 		5DE5177D2854539B00A1D0DC /* CircleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleButton.swift; sourceTree = "<group>"; };
 		5DE62C9528503A3100E5139A /* LabelSwitch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelSwitch.swift; sourceTree = "<group>"; };
+		5DE69B3E28B789B400F773B1 /* IngredientUnitCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientUnitCollectionViewCell.swift; sourceTree = "<group>"; };
+		5DE69B3F28B789B400F773B1 /* IngredientUnitCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = IngredientUnitCollectionViewCell.xib; sourceTree = "<group>"; };
+		5DE69B4228B790DB00F773B1 /* GroupsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupsViewController.swift; sourceTree = "<group>"; };
+		5DE69B4428B7A19200F773B1 /* GroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupView.swift; sourceTree = "<group>"; };
 		5DF38B9D28881BFE00CB62FD /* Manager.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Manager.storyboard; sourceTree = "<group>"; };
 		CCAD9A1A19E97A44843B2BE7 /* Pods_HunterPoke.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_HunterPoke.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CEC832FCD6A3C1B6D1D96067 /* Pods-HunterPoke.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HunterPoke.debug.xcconfig"; path = "Target Support Files/Pods-HunterPoke/Pods-HunterPoke.debug.xcconfig"; sourceTree = "<group>"; };
@@ -182,6 +212,7 @@
 		5D57134528630A4E001300DC /* Controller */ = {
 			isa = PBXGroup;
 			children = (
+				5DE69B4228B790DB00F773B1 /* GroupsViewController.swift */,
 				5DB51FE1282E5F6D0013585E /* ViewController.swift */,
 				5D80AD2228351972005059B1 /* DashboardViewController.swift */,
 				5D8797A0283B448C00B41C6E /* IngredientsViewController.swift */,
@@ -191,8 +222,20 @@
 				5DD111122852FFC100E82D37 /* WidgetsViewController.swift */,
 				5D7ABB3B2855EB1F008E6630 /* AddViewController.swift */,
 				5D696BDB28570AC300A3E2C9 /* IngredientActionsViewController.swift */,
+				5D6398E628CDA3A70078BF83 /* NewGroupViewController.swift */,
 			);
 			path = Controller;
+			sourceTree = "<group>";
+		};
+		5D94DB1528B6AB5700983C8F /* Manager */ = {
+			isa = PBXGroup;
+			children = (
+				5DE69B4428B7A19200F773B1 /* GroupView.swift */,
+				5D94DB1628B6AB9900983C8F /* GroupView.xib */,
+				5DE69B3E28B789B400F773B1 /* IngredientUnitCollectionViewCell.swift */,
+				5DE69B3F28B789B400F773B1 /* IngredientUnitCollectionViewCell.xib */,
+			);
+			path = Manager;
 			sourceTree = "<group>";
 		};
 		5DB51FD1282E5F6D0013585E = {
@@ -216,6 +259,7 @@
 		5DB51FDC282E5F6D0013585E /* HunterPoke */ = {
 			isa = PBXGroup;
 			children = (
+				5DE1F62328BD2D780012CDDA /* Models */,
 				5DB51FDD282E5F6D0013585E /* AppDelegate.swift */,
 				5DB51FDF282E5F6D0013585E /* SceneDelegate.swift */,
 				5DB51FF1282E64370013585E /* Extensions.swift */,
@@ -234,9 +278,25 @@
 			path = HunterPoke;
 			sourceTree = "<group>";
 		};
+		5DE1F62328BD2D780012CDDA /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				5DE1F62428BD2D990012CDDA /* Setting.swift */,
+				5D6398D828CB4C7E0078BF83 /* Group.swift */,
+				5D6398DA28CB83330078BF83 /* Ingredient.swift */,
+				5D6398DC28CB91800078BF83 /* Branch.swift */,
+				5D6398DE28CB929C0078BF83 /* RawMaterial_Records.swift */,
+				5D6398E028CB9A0B0078BF83 /* Supplier.swift */,
+				5D6398E228CB9C130078BF83 /* Preparation_Records.swift */,
+				5D6398E428CC98D40078BF83 /* Preparation.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
 		5DE62C9428503A1600E5139A /* View */ = {
 			isa = PBXGroup;
 			children = (
+				5D94DB1528B6AB5700983C8F /* Manager */,
 				5DF38B9D28881BFE00CB62FD /* Manager.storyboard */,
 				5DB51FE3282E5F6D0013585E /* Staff.storyboard */,
 				5D87979E283B433B00B41C6E /* TransparentSearchBar.swift */,
@@ -247,6 +307,7 @@
 				5DDB67E7285757A4009B97C3 /* IngredientSearchBar.swift */,
 				5DCAC1D22861AAD60068DE3A /* RoundIconView.swift */,
 				5DCAC1D62861C5830068DE3A /* JigglyButton.swift */,
+				5DDCD8C728CE3B420020321F /* CustomTextField.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -321,6 +382,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				5DB51FFC282E7B5A0013585E /* RadioCanada-Medium.ttf in Resources */,
+				5DE69B4128B789B400F773B1 /* IngredientUnitCollectionViewCell.xib in Resources */,
+				5D94DB1728B6AB9900983C8F /* GroupView.xib in Resources */,
 				5DB51FEA282E5F6F0013585E /* LaunchScreen.storyboard in Resources */,
 				5DB51FF7282E7A6A0013585E /* RadioCanada-Regular.ttf in Resources */,
 				5D8797A5283B834500B41C6E /* IngredientCollectionViewCell.xib in Resources */,
@@ -397,11 +460,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				5DE5177E2854539B00A1D0DC /* CircleButton.swift in Sources */,
+				5D6398E128CB9A0B0078BF83 /* Supplier.swift in Sources */,
 				5DB51FE2282E5F6D0013585E /* ViewController.swift in Sources */,
 				5DB51FDE282E5F6D0013585E /* AppDelegate.swift in Sources */,
+				5DDCD8C828CE3B420020321F /* CustomTextField.swift in Sources */,
 				5D696BDC28570AC300A3E2C9 /* IngredientActionsViewController.swift in Sources */,
 				5DD111112852FF9500E82D37 /* ComparisonViewController.swift in Sources */,
+				5DE69B4528B7A19200F773B1 /* GroupView.swift in Sources */,
 				5DD111152853035800E82D37 /* K.swift in Sources */,
+				5DE1F62528BD2D990012CDDA /* Setting.swift in Sources */,
 				5DB51FE0282E5F6D0013585E /* SceneDelegate.swift in Sources */,
 				5D80AD2328351972005059B1 /* DashboardViewController.swift in Sources */,
 				5DB51FF2282E64370013585E /* Extensions.swift in Sources */,
@@ -410,19 +477,28 @@
 				5DD111172853200A00E82D37 /* SegueFromRight.swift in Sources */,
 				5D8797A4283B834500B41C6E /* IngredientCollectionViewCell.swift in Sources */,
 				5D0F8B1C289FB03000DC57B7 /* Extension+UIFont.swift in Sources */,
+				5DE69B4328B790DB00F773B1 /* GroupsViewController.swift in Sources */,
 				5DD111132852FFC100E82D37 /* WidgetsViewController.swift in Sources */,
 				5DE51779285343B200A1D0DC /* AddPreparationViewController.swift in Sources */,
+				5D6398DD28CB91800078BF83 /* Branch.swift in Sources */,
+				5D6398DF28CB929C0078BF83 /* RawMaterial_Records.swift in Sources */,
+				5D6398D928CB4C7E0078BF83 /* Group.swift in Sources */,
 				5DE5177C2854521D00A1D0DC /* RecordProtocol.swift in Sources */,
 				5D7ABB3C2855EB1F008E6630 /* AddViewController.swift in Sources */,
 				5DDB67E8285757A4009B97C3 /* IngredientSearchBar.swift in Sources */,
 				5D4DBA3B283F602E00CFEFAC /* IngredientTapActionsViewController.swift in Sources */,
 				5D269098284DF36F004366C4 /* WidgetCollectionViewCell.swift in Sources */,
+				5D6398E728CDA3A70078BF83 /* NewGroupViewController.swift in Sources */,
 				5D318024284DF8D300C7B972 /* IngredientDetailViewController.swift in Sources */,
 				5DE62C9628503A3100E5139A /* LabelSwitch.swift in Sources */,
 				5DCAC1D32861AAD60068DE3A /* RoundIconView.swift in Sources */,
 				5D87979F283B433B00B41C6E /* TransparentSearchBar.swift in Sources */,
 				5D576C7F2844CB72008021FB /* ActionTableViewCell.swift in Sources */,
+				5D6398E528CC98D40078BF83 /* Preparation.swift in Sources */,
+				5DE69B4028B789B400F773B1 /* IngredientUnitCollectionViewCell.swift in Sources */,
 				5D62D67E2834A0D800A6985A /* FavoriteCollectionViewCell.swift in Sources */,
+				5D6398E328CB9C130078BF83 /* Preparation_Records.swift in Sources */,
+				5D6398DB28CB83330078BF83 /* Ingredient.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
