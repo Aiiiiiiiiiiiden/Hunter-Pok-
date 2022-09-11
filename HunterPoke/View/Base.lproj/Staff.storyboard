@@ -970,22 +970,22 @@
                                                 </connections>
                                             </button>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Salmon" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uuC-uk-vaM">
-                                                <rect key="frame" x="150" y="28.5" width="115.5" height="38.5"/>
+                                                <rect key="frame" x="150" y="29" width="108.5" height="37.5"/>
                                                 <fontDescription key="fontDescription" name="RadioCanada-SemiBold" family="Radio Canada" pointSize="32"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Average yield this month" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iUC-n9-QQE">
-                                                <rect key="frame" x="150" y="77" width="241.5" height="25.5"/>
+                                                <rect key="frame" x="150" y="76.5" width="231.5" height="24.5"/>
                                                 <fontDescription key="fontDescription" name="RadioCanada-Regular" family="Radio Canada" pointSize="21"/>
                                                 <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LxA-41-NxM">
-                                                <rect key="frame" x="401.5" y="67" width="79" height="45.5"/>
+                                                <rect key="frame" x="391.5" y="66.5" width="76.5" height="44.5"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="100%" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KAD-BV-CdB">
-                                                        <rect key="frame" x="10" y="10" width="59" height="25.5"/>
+                                                        <rect key="frame" x="10" y="10" width="56.5" height="24.5"/>
                                                         <fontDescription key="fontDescription" name="RadioCanada-Bold" family="Radio Canada" pointSize="21"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
@@ -1079,7 +1079,7 @@
                                                                 </userDefinedRuntimeAttributes>
                                                             </imageView>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Import" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qHU-X3-1AQ">
-                                                                <rect key="frame" x="90" y="37" width="71.5" height="25.5"/>
+                                                                <rect key="frame" x="90" y="37.5" width="61.5" height="24.5"/>
                                                                 <fontDescription key="fontDescription" name="RadioCanada-SemiBold" family="Radio Canada" pointSize="21"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
@@ -1115,7 +1115,7 @@
                                                                 </userDefinedRuntimeAttributes>
                                                             </imageView>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Export" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lM2-gZ-cTt">
-                                                                <rect key="frame" x="90" y="37" width="66.5" height="25.5"/>
+                                                                <rect key="frame" x="90" y="37.5" width="62" height="24.5"/>
                                                                 <fontDescription key="fontDescription" name="RadioCanada-SemiBold" family="Radio Canada" pointSize="21"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
@@ -1151,7 +1151,7 @@
                                                                 </userDefinedRuntimeAttributes>
                                                             </imageView>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Preparation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0wZ-D6-2YS">
-                                                                <rect key="frame" x="90" y="37" width="118.5" height="25.5"/>
+                                                                <rect key="frame" x="90" y="37.5" width="109" height="24.5"/>
                                                                 <fontDescription key="fontDescription" name="RadioCanada-SemiBold" family="Radio Canada" pointSize="21"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
@@ -1187,7 +1187,7 @@
                                                                 </userDefinedRuntimeAttributes>
                                                             </imageView>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ending Balance" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fmg-zU-NYJ">
-                                                                <rect key="frame" x="90" y="37" width="154.5" height="25.5"/>
+                                                                <rect key="frame" x="90" y="37.5" width="147.5" height="24.5"/>
                                                                 <fontDescription key="fontDescription" name="RadioCanada-SemiBold" family="Radio Canada" pointSize="21"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
@@ -1439,25 +1439,25 @@
                                         </userDefinedRuntimeAttributes>
                                     </imageView>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="NxX-jk-OJi">
-                                        <rect key="frame" x="115.5" y="19" width="528.5" height="75"/>
+                                        <rect key="frame" x="115.5" y="19.5" width="528.5" height="74"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Salmon" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CXL-fm-YRh">
-                                                <rect key="frame" x="0.0" y="0.0" width="97.5" height="32.5"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="92" height="31.5"/>
                                                 <fontDescription key="fontDescription" name="RadioCanada-SemiBold" family="Radio Canada" pointSize="27"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="31" translatesAutoresizingMaskIntoConstraints="NO" id="aD5-j4-6za">
-                                                <rect key="frame" x="0.0" y="52.5" width="305" height="22.5"/>
+                                                <rect key="frame" x="0.0" y="51.5" width="297" height="22.5"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Average yield this month" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SGA-z2-Cnr">
-                                                        <rect key="frame" x="0.0" y="1" width="195.5" height="20.5"/>
+                                                        <rect key="frame" x="0.0" y="1.5" width="187.5" height="20"/>
                                                         <fontDescription key="fontDescription" name="RadioCanada-Regular" family="Radio Canada" pointSize="17"/>
                                                         <color key="textColor" systemColor="systemGray2Color"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yW0-Kb-b15">
-                                                        <rect key="frame" x="226.5" y="0.0" width="78.5" height="22.5"/>
+                                                        <rect key="frame" x="218.5" y="0.0" width="78.5" height="22.5"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="100%" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3Ks-fH-41Q">
                                                                 <rect key="frame" x="10" y="5" width="58.5" height="12.5"/>
@@ -1532,7 +1532,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="73a-l4-7p6" customClass="JigglyButton" customModule="HunterPoke" customModuleProvider="target">
-                                <rect key="frame" x="581.5" y="331.5" width="132.5" height="50"/>
+                                <rect key="frame" x="586" y="331.5" width="128" height="50"/>
                                 <color key="backgroundColor" name="SearchBar"/>
                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
@@ -1550,7 +1550,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xkt-WO-brf" customClass="JigglyButton" customModule="HunterPoke" customModuleProvider="target">
-                                <rect key="frame" x="200" y="321.5" width="131" height="50"/>
+                                <rect key="frame" x="200" y="321.5" width="122.5" height="50"/>
                                 <color key="backgroundColor" name="SearchBar"/>
                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
@@ -1740,10 +1740,10 @@
     </scenes>
     <designables>
         <designable name="73a-l4-7p6">
-            <size key="intrinsicContentSize" width="132.5" height="37"/>
+            <size key="intrinsicContentSize" width="128" height="36.5"/>
         </designable>
         <designable name="A8Q-gf-W3q">
-            <size key="intrinsicContentSize" width="141.5" height="37"/>
+            <size key="intrinsicContentSize" width="135" height="36.5"/>
         </designable>
         <designable name="AYs-wP-UYf">
             <size key="intrinsicContentSize" width="43" height="31"/>
@@ -1752,21 +1752,21 @@
             <size key="intrinsicContentSize" width="-1" height="51"/>
         </designable>
         <designable name="pDi-tp-tRO">
-            <size key="intrinsicContentSize" width="136" height="39.5"/>
+            <size key="intrinsicContentSize" width="130" height="38.5"/>
         </designable>
         <designable name="xkt-WO-brf">
-            <size key="intrinsicContentSize" width="131" height="37"/>
+            <size key="intrinsicContentSize" width="122.5" height="36.5"/>
         </designable>
     </designables>
     <resources>
-        <image name="chevron.left" catalog="system" width="32" height="32"/>
-        <image name="chevron.right" catalog="system" width="32" height="32"/>
+        <image name="chevron.left" catalog="system" width="96" height="128"/>
+        <image name="chevron.right" catalog="system" width="96" height="128"/>
         <image name="dummy_salmon" width="612" height="448"/>
         <image name="hunterpoke_background3" width="2048" height="2048"/>
         <image name="hunterpoke_background4" width="1214" height="1214"/>
         <image name="hunterpoke_background5" width="1200" height="1200"/>
         <image name="logo" width="958" height="958"/>
-        <image name="xmark" catalog="system" width="32" height="32"/>
+        <image name="xmark" catalog="system" width="128" height="113"/>
         <namedColor name="Background Color">
             <color red="0.97600001096725464" green="0.97600001096725464" blue="0.97600001096725464" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
