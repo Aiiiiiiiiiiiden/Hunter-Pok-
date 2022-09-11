@@ -7,5 +7,6 @@ target 'HunterPoke' do
 
   # Pods for HunterPoke
   pod 'SwiftyMenu', '~> 1.0.1'
+  pod 'RealmSwift', '~>10'
 
 end
