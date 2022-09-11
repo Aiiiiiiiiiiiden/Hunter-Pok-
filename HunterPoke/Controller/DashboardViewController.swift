@@ -7,7 +7,7 @@
 
 import UIKit
 
-struct Ingredient {
+struct TempIngredient {
     var name: String = ""
     var yield: Int = 0
     var beginningBalance: Int = 0
@@ -18,10 +18,10 @@ struct Ingredient {
 
 class DashboardViewController: UIViewController {
     
-    var ingredients: [Ingredient] = [
-        Ingredient(name: "Salmon", yield: 90, beginningBalance: 12000, endingBalance: 10000, isFavorite: true),
-        Ingredient(name: "Tuna", yield: 88, beginningBalance: 9000, endingBalance: 9000, isFavorite: false),
-        Ingredient(name: "Edammame", yield: 99, beginningBalance: 300, endingBalance: 250, isFavorite: true)
+    var ingredients: [TempIngredient] = [
+        TempIngredient(name: "Salmon", yield: 90, beginningBalance: 12000, endingBalance: 10000, isFavorite: true),
+        TempIngredient(name: "Tuna", yield: 88, beginningBalance: 9000, endingBalance: 9000, isFavorite: false),
+        TempIngredient(name: "Edammame", yield: 99, beginningBalance: 300, endingBalance: 250, isFavorite: true)
     ]
     
     @IBOutlet weak var shortCutCollectionView: UICollectionView!

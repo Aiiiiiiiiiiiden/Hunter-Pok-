@@ -7,7 +7,7 @@
 
 import UIKit
 
-struct Group {
+struct TestGroup {
     var name: String = "Group XXX"
     var ingredients: [UnitIngredient] = [
         UnitIngredient(),
@@ -34,11 +34,11 @@ class GroupsViewController: UIViewController {
     @IBOutlet weak var groupVStackHeight: NSLayoutConstraint!
     
     
-    var groups: [Group] = [
-        Group(),
-        Group(),
-        Group(),
-        Group()
+    var groups: [TestGroup] = [
+        TestGroup(),
+        TestGroup(),
+        TestGroup(),
+        TestGroup()
     ] {
         didSet {
             setGroupStackHeight()
@@ -73,7 +73,7 @@ class GroupsViewController: UIViewController {
     
     @IBAction func addNewGroup(_ sender: Any) {
         let groupView = GroupView()
-        let newGroup = Group()
+        let newGroup = TestGroup()
         groups.append(newGroup)
         setGroupStackHeight()
         groupsVStack.addArrangedSubview(groupView)
