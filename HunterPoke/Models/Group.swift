@@ -8,28 +8,53 @@
 import RealmSwift
 
 class Group: Object {
-    @Persisted(primaryKey: true) var _id: ObjectId = ObjectId.generate()
-    @Persisted var name: String
-    @Persisted var prep_usage: Prep_Usage
-    @Persisted var prep_waste: Prep_Waste
-    @Persisted var rc_each_prep: RC_Each_Prep
-    @Persisted var rc_prepare_eb: RC_Prepare_EB
+    @Persisted(primaryKey: true) var _id: String = UUID().uuidString
+    @Persisted var name: String    
+    @Persisted var prepUsage: PrepUsageOption
+    @Persisted var prepWaste: PrepWasteOption
+    @Persisted var rcEachPrep: EachPrepOption
+    @Persisted var rcPrepareEB: PrepareEBOption
     @Persisted var ingredients = List<Ingredient>()
+    @Persisted var created_date: Date
+    
+    override init() {
+        super.init()
+    }
+    
+    init(name: String, prepUsage: PrepUsageOption, prepWaste: PrepWasteOption, rcEachPrep: EachPrepOption, rcPrepareEB: PrepareEBOption) {
+        self.name = name
+        self.prepUsage = prepUsage
+        self.prepWaste = prepWaste
+        self.rcEachPrep = rcEachPrep
+        self.rcPrepareEB = rcPrepareEB
+        self.created_date = Date()
+    }
 }
 
-
-class Prep_Usage: EmbeddedObject {
-    @Persisted var option: String
+enum PrepareEBOption: String, PersistableEnum {
+    case none
+    case yes
+    case no
 }
 
-class Prep_Waste: EmbeddedObject {
-    @Persisted var option: String
+enum EachPrepOption: String, PersistableEnum {
+    case none
+    case no
+    case yes
+    case yesWithPrepWaste
+    case yesWithBeforePrep
+    case yesWithPrepWasteNBeforePrep
 }
 
-class RC_Each_Prep: EmbeddedObject {
-    @Persisted var option: String
+enum PrepWasteOption: String, PersistableEnum {
+    case none
+    case fromPrepRecord
+    case fromUsages
 }
 
-class RC_Prepare_EB: EmbeddedObject {
-    @Persisted var option: String
+enum PrepUsageOption: String, PersistableEnum {
+    case none
+    case fromPreparedEB
+    case fromPOS
+    
 }
