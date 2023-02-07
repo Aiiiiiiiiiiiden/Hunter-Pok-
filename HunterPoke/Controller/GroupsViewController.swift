@@ -6,86 +6,120 @@
 //
 
 import UIKit
-
-struct TestGroup {
-    var name: String = "Group XXX"
-    var ingredients: [UnitIngredient] = [
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient(),
-        UnitIngredient()
-    ]
-}
+import RealmSwift
 
 class GroupsViewController: UIViewController {
     
-    @IBOutlet weak var groupsVStack: UIStackView!
-    @IBOutlet weak var groupVStackHeight: NSLayoutConstraint!
+//    @IBOutlet weak var groupsVStack: UIStackView!
+//    @IBOutlet weak var groupVStackHeight: NSLayoutConstraint!
     
     
-    var groups: [TestGroup] = [
-        TestGroup(),
-        TestGroup(),
-        TestGroup(),
-        TestGroup()
-    ] {
+    @IBOutlet weak var groupsTableView: UITableView!
+    var syncedRealm: Realm!
+    
+    var groups: [Group] = [] {
         didSet {
-            setGroupStackHeight()
+            print("Got Groups")
+            print(groups)
         }
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        setGroupStackHeight()
-        setGroupViews()
+        
+        
+        groupsTableView.allowsSelection = false
+        groupsTableView.separatorStyle = .none
+        groupsTableView.delegate = self
+        groupsTableView.dataSource = self
+        groupsTableView.register(UINib(nibName: "GroupTableViewCell", bundle: nil), forCellReuseIdentifier: "groupCell")
     }
     
-    func setGroupStackHeight() {
-        let newStackHeight = CGFloat(((groups.count) * 250) + ((groups.count - 1) * 30))
-        if (groupVStackHeight.constant < newStackHeight) {
-            groupVStackHeight.constant = newStackHeight
+    override func viewWillAppear(_ animated: Bool) {
+        navigationController?.navigationBar.isHidden = true
+        prepareRealm()
+    }
+    
+    func prepareRealm() {
+        Task {
+            do {
+                let config = RealmManager.shared.generalRealmConfig
+                self.syncedRealm = try await Realm(configuration: config!)
+                fetchGroups()
+            } catch {
+                print("Cannot Innitialise Realm.")
+                print(error.localizedDescription)
+            }
         }
-        
-        
     }
     
-    func setGroupViews() {
-        for i in groups {
-            let groupView = GroupView()
-            groupView.groupName.text = i.name
-            groupView.unitIngredients = i.ingredients
-            groupView.view.layer.applySketchShadow(color: .black
-                                                   , alpha: 0.1, x: 0, y: 2, blur: 20, spread: 0)
-            groupsVStack.addArrangedSubview(groupView)
+    @IBAction func checkRealm(_ sender: UIButton) {
+        if self.syncedRealm == nil {
+            print("SyncedRealm is nil.")
+        } else {
+            print("SyncedRealm is not nil.")
         }
     }
+  
     
-    @IBAction func addNewGroup(_ sender: Any) {
-        let groupView = GroupView()
-        let newGroup = TestGroup()
-        groups.append(newGroup)
-        setGroupStackHeight()
-        groupsVStack.addArrangedSubview(groupView)
-        groupView.translatesAutoresizingMaskIntoConstraints = false
-        groupView.heightAnchor.constraint(equalToConstant: 250).isActive = true
-        groupView.widthAnchor.constraint(equalToConstant: self.view.frame.width - 60).isActive = true
+    @IBAction func backToParent(_ sender: Any) {
+        self.navigationController?.popViewController(animated: true)
+    }
+}
+
+// Realm
+extension GroupsViewController {
+
+    func fetchGroups() {
+        let resultGroups = syncedRealm.objects(Group.self)
+        groups = Array(resultGroups)
+        print("Fetched groups \(groups.count): ")
+        print(groups)
+        groupsTableView.reloadData()
+    }
+}
+
+extension GroupsViewController: UITableViewDelegate, UITableViewDataSource {
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return 1
+    }
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return groups.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let groupCell = tableView.dequeueReusableCell(withIdentifier: "groupCell") as! GroupTableViewCell
+        let group = groups[indexPath.row]
+        groupCell.groupNameLabel.text = group.name
+        groupCell.ingredients = group.ingredients
+        groupCell.index = indexPath.row
+        groupCell.delegate = self
         
-        groupView.groupName.text = newGroup.name
-        groupView.unitIngredients = newGroup.ingredients
-        groupView.view.layer.applySketchShadow(color: .black, alpha: 0.1, x: 0, y: 2, blur: 10, spread: 0)
-        // CollectionView set up
-        //
-        
+        return groupCell
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 260
+    }
+
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return 30
+    }
+    
+    func goToGroupDetails(_ group: Group) {
+        let storyboard = UIStoryboard(name: "Manager", bundle: nil)
+        guard let groupsDetailVC = storyboard.instantiateViewController(withIdentifier: "GroupDetailsVC") as? GroupDetailViewController else { return }
+        groupsDetailVC.group = group
+        self.navigationController?.pushViewController(groupsDetailVC, animated: true)
+    }
+    
+
+}
+
+extension GroupsViewController: GroupCellDelegate {
+    func tapped(at index: Int) {
+        let group = groups[index]
+        goToGroupDetails(group)
     }
 }

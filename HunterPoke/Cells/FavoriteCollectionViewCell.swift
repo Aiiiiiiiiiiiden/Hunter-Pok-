@@ -20,6 +20,8 @@ class FavoriteCollectionViewCell: UICollectionViewCell {
     @IBOutlet weak var rawmatButton: JigglyButton!
     @IBOutlet weak var preparationButton: JigglyButton!
     
+    static let identifier = "favoriteIngredientCell"
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         

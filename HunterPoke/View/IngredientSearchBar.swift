@@ -12,14 +12,20 @@ class IngredientSearchBar: UISearchBar {
     
     required init?(coder: NSCoder) {
         super.init(coder: coder)
+        commonInit()
     }
     
     override init(frame: CGRect) {
         super.init(frame: frame)
+        commonInit()
     }
     
-    func updateHeight(height: CGFloat, radius: CGFloat = 10.0) {
-        let image: UIImage? = UIImage.imageWithColor(color: UIColor(named: "AltGray")!, size: CGSize(width: 1, height: height))
+    private func commonInit() {
+        self.searchTextField.font = UIFont(name: K.Fonts.quicksand_semibold, size: 20)!
+    }
+    
+    func updateHeight(height: CGFloat, radius: CGFloat = 12.0) {
+        let image: UIImage? = UIImage.imageWithColor(color: UIColor(named: K.Colors.altGray)!, size: CGSize(width: 1, height: height))
         setSearchFieldBackgroundImage(image, for: .normal)
         for subview in self.subviews {
             for subSubViews in subview.subviews {

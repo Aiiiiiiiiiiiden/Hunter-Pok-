@@ -7,19 +7,13 @@
 
 import UIKit
 
-struct UnitIngredient {
-    var image: UIImage = UIImage(named: "Icon_fish")!
-    var name: String = "Edamame"
-    var value: String?
-}
-
 class GroupView: UIView {
     
     @IBOutlet weak var view: UIView!
-    @IBOutlet weak var groupName: UILabel!
+    @IBOutlet weak var tempGroupName: UILabel!
     @IBOutlet weak var unitIngredientsCollectionView: UICollectionView!
     
-    var unitIngredients = [UnitIngredient]() {
+    var unitIngredients = [Ingredient]() {
         didSet {
             unitIngredientsCollectionView.reloadData()
         }
@@ -57,7 +51,7 @@ class GroupView: UIView {
     }
 }
 
-extension GroupView: UICollectionViewDataSource, UICollectionViewDelegate {
+extension GroupView: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
     func numberOfSections(in collectionView: UICollectionView) -> Int {
         return 1
     }
@@ -70,14 +64,13 @@ extension GroupView: UICollectionViewDataSource, UICollectionViewDelegate {
         let unitIngredientCell = collectionView.dequeueReusableCell(withReuseIdentifier: "ingredientUnitCell", for: indexPath) as! IngredientUnitCollectionViewCell
         let unitIngredient = unitIngredients[indexPath.row]
         unitIngredientCell.ingredientName.text = unitIngredient.name
-        unitIngredientCell.ingredientImage.image = unitIngredient.image
+        unitIngredientCell.ingredientImage.image = UIImage(data: unitIngredient.image)
         
-        guard let ingredientValue = unitIngredient.value else {
-            unitIngredientCell.ingredientValue.isHidden = true
-            unitIngredientCell.ingredientName.numberOfLines = 2
-            return unitIngredientCell
-        }
-        unitIngredientCell.ingredientValue.text = ingredientValue
+//        guard let ingredientValue = unitIngredient.value else {
+//            unitIngredientCell.ingredientValue.isHidden = true
+//            unitIngredientCell.ingredientName.numberOfLines = 2
+//            return unitIngredientCell
+//        }
         
         return unitIngredientCell
     }
@@ -88,9 +81,7 @@ extension GroupView: UICollectionViewDataSource, UICollectionViewDelegate {
         
         return CGSize(width: width, height: height)
     }
-}
-
-extension GroupView: UICollectionViewDelegateFlowLayout {
+    
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         return 10
     }

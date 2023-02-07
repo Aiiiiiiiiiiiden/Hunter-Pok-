@@ -16,7 +16,35 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+        
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+        window = UIWindow(windowScene: windowScene)
+        
+        if RealmManager.shared.app.currentUser != nil,
+           let _ = UserDefaults.standard.string(forKey: K.UserDefaultKeys.email),
+           let partition = UserDefaults.standard.string(forKey: K.UserDefaultKeys.partition) {
+            
+            RealmManager.shared.setDefaultConfig(partition: PartitionRole(rawValue: partition)!)
+
+            if PartitionRole(rawValue: partition) == .manager {
+                print("Manager Storyboard.")
+                let storyboard = UIStoryboard(name: "Manager", bundle: nil)
+                let managerTabBarVC = storyboard.instantiateViewController(withIdentifier: "managerTabBarScene") as! UITabBarController
+                window?.rootViewController = managerTabBarVC
+            } else {
+                print("Staff Storyboard.")
+                let storyboard = UIStoryboard(name: "Staff", bundle: nil)
+                let staffTabBarVC = storyboard.instantiateViewController(withIdentifier: "staffTabBarScene") as! UITabBarController
+                window?.rootViewController = staffTabBarVC
+            }
+        } else {
+            let storyboard = UIStoryboard(name: "Staff", bundle: nil)
+            let signinVC = storyboard.instantiateViewController(withIdentifier: "signInScene") as! SignInViewController
+
+            window?.rootViewController = signinVC
+        }
+
+        window?.makeKeyAndVisible()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {

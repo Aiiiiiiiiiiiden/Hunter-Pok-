@@ -6,203 +6,193 @@
 //
 
 import UIKit
+import RealmSwift
 
 class NewGroupViewController: UIViewController {
     
     @IBOutlet weak var groupnameTextField: CustomTextField!
     
-    @IBOutlet weak var yes_rcpreparedebImageView: UIImageView!
-    @IBOutlet weak var no_rcpreparedebImageView: UIImageView!
+    @IBOutlet weak var firstTypeView: UIView!
+    @IBOutlet weak var secondTypeView: UIView!
+    @IBOutlet weak var thirdTypeView: UIView!
     
-    @IBOutlet weak var no_rceachprepareImageView: UIImageView!
-    @IBOutlet weak var yes_rceachprepareImageView: UIImageView!
-    @IBOutlet weak var prepwaste_rceachprepareImageView: UIImageView!
-    @IBOutlet weak var beforeprep_rceachprepareImageView: UIImageView!
-    @IBOutlet weak var prepwaste_rceachprepareLabel: UILabel!
-    @IBOutlet weak var beforeprep_rceachprepareLabel: UILabel!
+    @IBOutlet weak var firstTypeTitle: UILabel!
+    @IBOutlet weak var firstTypeDescription: UILabel!
     
-    @IBOutlet weak var fromPrepRecord_prepwasteImageView: UIImageView!
-    @IBOutlet weak var fromUsages_prepwasteImageView: UIImageView!
+    @IBOutlet weak var secondTypeTitle: UILabel!
+    @IBOutlet weak var secondTypeDescription: UILabel!
     
-    @IBOutlet weak var prepeb_PrepUsage: UIImageView!
-    @IBOutlet weak var pos_PrepUsage: UIImageView!
+    @IBOutlet weak var thirdTypeTitle: UILabel!
+    @IBOutlet weak var thirdTypeDescription: UILabel!
     
-    @IBOutlet weak var fromPrepRecord_prepwasteLabel: UILabel!
-    @IBOutlet weak var prepeb_prepusageLabel: UILabel!
+    let groupTypes: [GroupType] = [
+        .ShelfLife1,
+        .NoPreparationWaste,
+        .ShelfLife0
+    ]
     
-    private var toggle_rceachprep: Bool = false
-
-    
+    var tapGesture = UITapGestureRecognizer()
+    var syncedRealm: Realm!
+    var group: Group!
+    private var selectedGroupType: GroupType? {
+        didSet {
+            print(selectedGroupType!.rawValue)
+        }
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        choicesSetup()
+        setupViews()
         
-//        newgroupNameTextField.borderStyle = .none
-//        newgroupNameTextField.layer.sublayerTransform = CATransform3DMakeTranslation(10, 0, 10)
-//        newgroupNameTextField.selectedTextRange = newgroupNameTextField.textRange(from: newgroupNameTextField.beginningOfDocument, to: newgroupNameTextField.endOfDocument)
-//        newgroupNameTextField.setLeft
+        prepareRealm()
+        
+        group = Group()
+        groupnameTextField.delegate = self
     }
     
-    func choicesSetup() {
-        yes_rcpreparedebImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(choice_rcpreparedeb(gesture:))))
-        no_rcpreparedebImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(choice_rcpreparedeb(gesture:))))
-        yes_rcpreparedebImageView.isUserInteractionEnabled = true
-        no_rcpreparedebImageView.isUserInteractionEnabled = true
-        
-        yes_rceachprepareImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(choice_rcEachPrep(gesture:))))
-        no_rceachprepareImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(choice_rcEachPrep(gesture:))))
-        yes_rceachprepareImageView.isUserInteractionEnabled = true
-        no_rceachprepareImageView.isUserInteractionEnabled = true
-        
-        fromPrepRecord_prepwasteImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(choice_prepWaste(gesture:))))
-        fromUsages_prepwasteImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(choice_prepWaste(gesture:))))
-        fromPrepRecord_prepwasteImageView.isUserInteractionEnabled = true
-        fromUsages_prepwasteImageView.isUserInteractionEnabled = true
-        
-        prepeb_PrepUsage.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(choice_prepUsage(gesture:))))
-        pos_PrepUsage.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(choice_prepUsage(gesture:))))
-        prepeb_PrepUsage.isUserInteractionEnabled = true
-        pos_PrepUsage.isUserInteractionEnabled = true
+    func prepareRealm() {
+        Task {
+            do {
+                let config = RealmManager.shared.generalRealmConfig
+                self.syncedRealm = try Realm(configuration: config!)
+            }
+        }
+    }
+    
+    func checkAndUpload() {
+        if let _ = syncedRealm {
+            print(#function)
+            print("SyncedRealm is not nil.")
+        }
+        if let groupname = groupnameTextField.text,
+           let selectedGroupType = selectedGroupType,
+           !groupname.isEmpty {
+            
+            let sameGroups = self.syncedRealm.objects(Group.self).filter("name == %@", groupname)
+            if sameGroups.count == 0 {
+                let group = Group()
+                group.name = groupname
+                group.groupType = selectedGroupType
+                group.partition = PartitionRole.general.rawValue
+                
+                print("ABOUT TO ADD TO REALM...")
+                do {
+                    
+                    try syncedRealm.write{
+                        syncedRealm.add(group)
+                    }
+                    print("New Group \(group)")
+                    print(group)
+                    self.dismiss(animated: true)
+                } catch {
+                    print("Error creating new group.")
+                    print(error.localizedDescription)
+                }
+            } else {
+                openAlert(title: "Similar group exists",
+                          message: nil,
+                          alertStyle: .alert,
+                          actionTitles: ["Dismiss"],
+                          actionStyles: [.default],
+                          actions: [
+                    {_ in
+                        
+                    }
+                ])
+            }
+        } else {
+            openAlert(title: "Empty Fields",
+                      message: "Input name or Select one of group types.",
+                      alertStyle: .alert,
+                      actionTitles: ["Dismiss"],
+                      actionStyles: [.default],
+                      actions: [
+                {_ in
+                    
+                }
+            ])
+        }
+    }
+    
+    @IBAction func clickedDone(_ sender: Any) {
+        checkAndUpload()
+    }
+    
+    @IBAction func clickedCancel(_ sender: Any) {
+        self.dismiss(animated: true)
+    }
+}
 
-        toggleEachPrepChoices()
-    }
-    
-    @objc func choice_rcpreparedeb(gesture: UIGestureRecognizer) {
-        print("Tapped.")
-        if let sender = gesture.view as? UIImageView {
-            if sender.tag == 0 {
-                print("NO Selected.")
-                changeSymbolState(imageView: no_rcpreparedebImageView, state: true)
-                changeSymbolState(imageView: yes_rcpreparedebImageView, state: false)
-                
-                grayOut(imageView: prepeb_PrepUsage, label: prepeb_prepusageLabel)
-                // Data Gathering code here...
-                //
-            } else {
-                print("YES Selected.")
-                changeSymbolState(imageView: no_rcpreparedebImageView, state: false)
-                changeSymbolState(imageView: yes_rcpreparedebImageView, state: true)
-                
-                degrayOut(imageView: prepeb_PrepUsage, label: prepeb_prepusageLabel)
-                // Data Gathering code here...
-                //
-            }
+extension NewGroupViewController: UITextFieldDelegate {
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        if textField.text!.count == 1 {
+            textField.borderColor = UIColor(named: K.Colors.border)
         }
     }
     
-    func toggleEachPrepChoices() {
-        if toggle_rceachprep {
-            prepwaste_rceachprepareLabel.textColor = UIColor.black
-            prepwaste_rceachprepareImageView.tintColor = UIColor(named: K.Colors.primary)
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        if string.count == 1 && textField.borderColor != UIColor(named: K.Colors.border) {
+            textField.borderColor = UIColor(named: K.Colors.border)
+        }
+        return true
+    }
+}
+
+
+// MARK: - UICode
+extension NewGroupViewController {
+    func setupViews() {
+        firstTypeView.tag = 0
+        firstTypeTitle.text = groupTypes[0].rawValue
+        firstTypeDescription.text = groupTypes[0].description
+        firstTypeView.isUserInteractionEnabled = true
+        
+        secondTypeView.tag = 1
+        secondTypeTitle.text = groupTypes[1].rawValue
+        secondTypeDescription.text = groupTypes[1].description
+        
+        thirdTypeView.tag = 2
+        thirdTypeTitle.text = groupTypes[2].rawValue
+        thirdTypeDescription.text = groupTypes[2].description
+        
+        
+        // Set up tap gestures
+        firstTypeView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(self.selectGroupType(_:))))
+        secondTypeView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(self.selectGroupType(_:))))
+        thirdTypeView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(self.selectGroupType(_:))))
             
-            beforeprep_rceachprepareLabel.textColor = UIColor.black
-            beforeprep_rceachprepareImageView.tintColor = UIColor(named: K.Colors.primary)
-            
-            beforeprep_rceachprepareImageView.isUserInteractionEnabled = true
-        } else {
-            prepwaste_rceachprepareLabel.textColor = UIColor(named: K.Colors.gray1)
-            prepwaste_rceachprepareImageView.tintColor = UIColor(named: K.Colors.gray1)
-            
-            beforeprep_rceachprepareLabel.textColor = UIColor(named: K.Colors.gray1)
-            beforeprep_rceachprepareImageView.tintColor = UIColor(named: K.Colors.gray1)
-            
-            beforeprep_rceachprepareImageView.isUserInteractionEnabled = false
-        }
         
     }
     
-    @objc func choice_rcEachPrep(gesture: UIGestureRecognizer) {
-        if let sender = gesture.view as? UIImageView {
-            if sender.tag == 0 {
-                print("NO Selected.")
-                changeSymbolState(imageView: yes_rceachprepareImageView, state: false)
-                changeSymbolState(imageView: no_rceachprepareImageView, state: true)
-                toggle_rceachprep = false
-                
-                grayOut(imageView: fromPrepRecord_prepwasteImageView, label: fromPrepRecord_prepwasteLabel)
-                // Data Gathering code here...
-                //
-            } else {
-                print("YES Selected.")
-                changeSymbolState(imageView: yes_rceachprepareImageView, state: true)
-                changeSymbolState(imageView: no_rceachprepareImageView, state: false)
-                toggle_rceachprep = true
-                
-                degrayOut(imageView: fromPrepRecord_prepwasteImageView, label: fromPrepRecord_prepwasteLabel)
-                // Data Gathering code here...
-                //
-            }
+    @objc func selectGroupType(_ sender: UITapGestureRecognizer) {
+        deselectViews()
+        let borderColor = UIColor(named: K.Colors.primary)
+        
+        var tag = -1
+        
+        switch sender.view {
+        case firstTypeView:
+            firstTypeView.borderColor = borderColor
+            tag = firstTypeView.tag
+        case secondTypeView:
+            secondTypeView.borderColor = borderColor
+            tag = secondTypeView.tag
+        case thirdTypeView:
+            thirdTypeView.borderColor = borderColor
+            tag = thirdTypeView.tag
+        default:
+            return
         }
         
-        toggleEachPrepChoices()
+        self.selectedGroupType = groupTypes[tag]
+
     }
     
-    @objc func choice_prepWaste(gesture: UIGestureRecognizer) {
-        if let sender = gesture.view as? UIImageView {
-            if sender.tag == 0 {
-                changeSymbolState(imageView: fromPrepRecord_prepwasteImageView, state: true)
-                changeSymbolState(imageView: fromUsages_prepwasteImageView, state: false)
-                
-                
-                // Data Gathering code here...
-                //
-            } else {
-                changeSymbolState(imageView: fromPrepRecord_prepwasteImageView, state: false)
-                changeSymbolState(imageView: fromUsages_prepwasteImageView, state: true)
-                
-                // Data Gathering code here...
-                //
-            }
-        }
-        
+    func deselectViews() {
+        let borderColor = UIColor(named: K.Colors.border)
+        firstTypeView.borderColor = borderColor
+        secondTypeView.borderColor = borderColor
+        thirdTypeView.borderColor = borderColor
     }
-    
-    @objc func choice_prepUsage(gesture: UIGestureRecognizer) {
-        if let sender = gesture.view as? UIImageView {
-            if sender.tag == 0 {
-                changeSymbolState(imageView: prepeb_PrepUsage, state: true)
-                changeSymbolState(imageView: pos_PrepUsage, state: false)
-                
-                
-                // Data Gathering code here...
-                //
-            } else {
-                changeSymbolState(imageView: prepeb_PrepUsage, state: false)
-                changeSymbolState(imageView: pos_PrepUsage, state: true)
-                
-                // Data Gathering code here...
-                //
-            }
-        }
-        
-    }
-    
-    func changeSymbolState(imageView: UIImageView, state: Bool) {
-        if state {
-            imageView.image = UIImage(systemName: K.Icons.selected)
-        } else {
-            imageView.image = UIImage(systemName: K.Icons.unselected)
-        }
-    }
-    
-    func grayOut(imageView: UIImageView, label: UILabel) {
-        imageView.image = UIImage(systemName: K.Icons.unselected)
-        imageView.tintColor = UIColor(named: K.Colors.gray1)
-        label.textColor = UIColor(named: K.Colors.gray1)
-        imageView.isUserInteractionEnabled = false
-    }
-    
-    func degrayOut(imageView: UIImageView, label: UILabel) {
-        imageView.tintColor = UIColor(named: K.Colors.primary)
-        label.textColor = UIColor.black
-        imageView.isUserInteractionEnabled = true
-    }
-    
-    func togglePreparationUsage() {
-        changeSymbolState(imageView: prepeb_PrepUsage, state: false)
-        
-    }
-    
 }

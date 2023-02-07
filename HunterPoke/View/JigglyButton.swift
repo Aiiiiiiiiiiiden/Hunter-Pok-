@@ -34,15 +34,13 @@ class JigglyButton: UIButton {
         updateUI()
     }
     
-//    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-//        super.touchesBegan(touches, with: event)
-//        print("Began.")
-//        jiggle()
-//    }
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesBegan(touches, with: event)
+        jiggle()
+    }
     
     override func sendAction(_ action: Selector, to target: Any?, for event: UIEvent?) {
         super.sendAction(action, to: target, for: event)
-        print("Send Action")
         if hasSelectionState {
             selectionState = true
         }

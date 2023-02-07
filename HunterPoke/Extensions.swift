@@ -23,37 +23,135 @@ import os
 //    static let low = UIColor.systemPink
 //}
 
-extension CALayer {
-  func applySketchShadow(
-    color: UIColor = .black,
-    alpha: Float = 0.5,
-    x: CGFloat = 0,
-    y: CGFloat = 2,
-    blur: CGFloat = 4,
-    spread: CGFloat = 0) {
-        
-        masksToBounds = false
-        shadowColor = color.cgColor
-        shadowOpacity = alpha
-        shadowOffset = CGSize(width: x, height: y)
-        shadowRadius = blur / 2.0
-        if spread == 0 {
-          shadowPath = nil
-        } else {
-          let dx = -spread
-          let rect = bounds.insetBy(dx: dx, dy: dx)
-          shadowPath = UIBezierPath(rect: rect).cgPath
-        }
-  }
-}
 
-extension UIViewController {
-    open override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        view.endEditing(true)
+
+
+// MARK: - Double
+extension Double {
+    var threeDigits: Double {
+        return (self * 1000).rounded(.toNearestOrEven) / 1000
+    }
+    
+    var twoDigits: Double {
+        return (self * 100).rounded(.toNearestOrEven) / 100
+    }
+    
+    var oneDigit: Double {
+        return (self * 10).rounded(.toNearestOrEven) / 10
     }
 }
 
+// MARK: - Date
+extension Date {
+    
+    static var yesterday: Date { return Date().dayBefore }
+    static var tomorrow:  Date { return Date().dayAfter }
+    
+    var dayBefore: Date {
+        return Calendar.current.date(byAdding: .day, value: -1, to: noon)!
+    }
+    var dayAfter: Date {
+        return Calendar.current.date(byAdding: .day, value: 1, to: noon)!
+    }
+    var noon: Date {
+        return Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: self)!
+    }
+    var month: Int {
+        return Calendar.current.component(.month,  from: self)
+    }
+    var isLastDayOfMonth: Bool {
+        return dayAfter.month != month
+    }
+        
+    
+    // Useful
+    
+}
+
+
+
+// MARK: - UIStackView
+extension UIStackView {
+    
+    func removeFully(view: UIView) {
+        removeArrangedSubview(view)
+        view.removeFromSuperview()
+    }
+    
+    func removeFullyArrangedSubviews() {
+        arrangedSubviews.forEach { (view) in
+            removeFully(view: view)
+        }
+    }
+}
+
+// MARK: - CALayer
+extension CALayer {
+    func applySketchShadow(
+        color: UIColor = .black,
+        alpha: Float = 0.5,
+        x: CGFloat = 0,
+        y: CGFloat = 2,
+        blur: CGFloat = 4,
+        spread: CGFloat = 0) {
+            
+            masksToBounds = false
+            shadowColor = color.cgColor
+            shadowOpacity = alpha
+            shadowOffset = CGSize(width: x, height: y)
+            shadowRadius = blur / 2.0
+            if spread == 0 {
+              shadowPath = nil
+            } else {
+              let dx = -spread
+              let rect = bounds.insetBy(dx: dx, dy: dx)
+              shadowPath = UIBezierPath(rect: rect).cgPath
+            }
+    }
+    
+    func applyDefaultShadow() {
+        self.applySketchShadow(color: .black, alpha: 0.1, x: 0, y: 2, blur: 20, spread: 0)
+    }
+    
+    
+}
+
+// MARK: - UIViewController
+
+extension UIViewController{
+    
+    open override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        view.endEditing(true)
+    }
+
+    // Global Alert
+    // Define Your number of buttons, styles and completion
+    public func openAlert(title: String,
+                          message: String?,
+                          alertStyle:UIAlertController.Style,
+                          actionTitles:[String],
+                          actionStyles:[UIAlertAction.Style],
+                          actions: [((UIAlertAction) -> Void)]){
+
+        let alertController = UIAlertController(title: title, message: message, preferredStyle: alertStyle)
+        for(index, indexTitle) in actionTitles.enumerated(){
+            let action = UIAlertAction(title: indexTitle, style: actionStyles[index], handler: actions[index])
+            alertController.addAction(action)
+        }
+        self.present(alertController, animated: true)
+    }
+}
+
+// MARK: - UIImage
 extension UIImage {
+    
+    var sfSymbolName: String? {
+        guard let strSeq = "\(String(describing: self))".split(separator: ")").first else { return nil }
+        let str = String(strSeq)
+        guard let name = str.split(separator: ":").last else { return nil }
+        return String(name)
+    }
+    
     static func imageWithColor(color: UIColor, size: CGSize) -> UIImage? {
         let rect = CGRect(x: 0, y: 0, width: size.width, height: size.height)
         UIGraphicsBeginImageContextWithOptions(size, false, 0)
@@ -67,7 +165,7 @@ extension UIImage {
     }
 }
 
-
+// MARK: - UIView
 @IBDesignable extension UIView {
     
     func makeCircleShape() {
@@ -188,6 +286,7 @@ extension UIImage {
     }
 }
 
+// MARK: - UISwitch
 @IBDesignable extension UISwitch {
     static let standardHeight: CGFloat = 31
     static let standardWidth: CGFloat = 51
@@ -216,5 +315,19 @@ extension UIImage {
         let heightRatio = height / UISwitch.standardHeight
         let widthRatio = width / UISwitch.standardWidth
         transform = CGAffineTransform(scaleX: widthRatio, y: heightRatio)
+    }
+}
+
+// MARK: - UINavigationController
+extension UINavigationController {
+    
+    func backToViewController(viewController: Swift.AnyClass) {
+
+        for element in viewControllers as Array {
+            if element.isKind(of: viewController) {
+                self.popToViewController(element, animated: true)
+                break
+            }
+        }
     }
 }

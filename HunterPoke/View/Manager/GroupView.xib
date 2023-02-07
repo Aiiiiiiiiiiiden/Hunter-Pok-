@@ -15,7 +15,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="GroupView" customModule="HunterPoke" customModuleProvider="target">
             <connections>
-                <outlet property="groupName" destination="hxl-cQ-B1J" id="jqB-TM-7Wq"/>
+                <outlet property="tempGroupName" destination="hxl-cQ-B1J" id="jqB-TM-7Wq"/>
                 <outlet property="unitIngredientsCollectionView" destination="kgo-y7-Rjf" id="EXw-UA-bth"/>
                 <outlet property="view" destination="Nx6-8Z-xDs" id="dO0-S3-ZHr"/>
             </connections>

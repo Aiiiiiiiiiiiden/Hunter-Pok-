@@ -3,4 +3,194 @@
    uuid = "E014A3B6-B614-44B2-B8CB-94D6BF47E49E"
    type = "0"
    version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "2B2A6EF2-BF3E-4BAA-A00B-957F0E618508"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "HunterPoke/View/Manager/GroupTableViewCell.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "86"
+            endingLineNumber = "86"
+            landmarkName = "collectionView(_:layout:sizeForItemAt:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "98C22C8A-F0F2-4C4F-852C-5A265B6270F5"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "HunterPoke/Controller/IngredientDetailViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "23"
+            endingLineNumber = "23"
+            landmarkName = "IngredientDetailViewController"
+            landmarkType = "3">
+            <Locations>
+               <Location
+                  uuid = "98C22C8A-F0F2-4C4F-852C-5A265B6270F5 - f8c3f23f9d1eeaa6"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "HunterPoke.IngredientDetailViewController.comparisonViewContainer.getter : Swift.Optional&lt;__C.UIView&gt;"
+                  moduleName = "HunterPoke"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/aidenzaw/Documents/Computer%20Science/4th%20Year/Senior%20Project%202/HunterPoke/HunterPoke/Controller/IngredientDetailViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "18"
+                  endingLineNumber = "18"
+                  offsetFromSymbolStart = "85">
+               </Location>
+               <Location
+                  uuid = "98C22C8A-F0F2-4C4F-852C-5A265B6270F5 - f8c3f23f9d1eeaa6"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "HunterPoke.IngredientDetailViewController.comparisonViewContainer.setter : Swift.Optional&lt;__C.UIView&gt;"
+                  moduleName = "HunterPoke"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/aidenzaw/Documents/Computer%20Science/4th%20Year/Senior%20Project%202/HunterPoke/HunterPoke/Controller/IngredientDetailViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "18"
+                  endingLineNumber = "18"
+                  offsetFromSymbolStart = "136">
+               </Location>
+               <Location
+                  uuid = "98C22C8A-F0F2-4C4F-852C-5A265B6270F5 - befee585a91b1d45"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "HunterPoke.IngredientDetailViewController.comparisonViewContainer.modify : Swift.Optional&lt;__C.UIView&gt;"
+                  moduleName = "HunterPoke"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/aidenzaw/Documents/Computer%20Science/4th%20Year/Senior%20Project%202/HunterPoke/HunterPoke/Controller/IngredientDetailViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "18"
+                  endingLineNumber = "18"
+                  offsetFromSymbolStart = "0">
+               </Location>
+               <Location
+                  uuid = "98C22C8A-F0F2-4C4F-852C-5A265B6270F5 - ae8074f1d147beb5"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "HunterPoke.IngredientDetailViewController.comparisonViewContainer.modify : Swift.Optional&lt;__C.UIView&gt; with unmangled suffix &quot;.resume.0&quot;"
+                  moduleName = "HunterPoke"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/aidenzaw/Documents/Computer%20Science/4th%20Year/Senior%20Project%202/HunterPoke/HunterPoke/Controller/IngredientDetailViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "18"
+                  endingLineNumber = "18"
+                  offsetFromSymbolStart = "26">
+               </Location>
+               <Location
+                  uuid = "98C22C8A-F0F2-4C4F-852C-5A265B6270F5 - 67f535e86b9c282"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "HunterPoke.IngredientDetailViewController.init(nibName: Swift.Optional&lt;Swift.String&gt;, bundle: Swift.Optional&lt;__C.NSBundle&gt;) -&gt; HunterPoke.IngredientDetailViewController"
+                  moduleName = "HunterPoke"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/aidenzaw/Documents/Computer%20Science/4th%20Year/Senior%20Project%202/HunterPoke/HunterPoke/Controller/IngredientDetailViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "18"
+                  endingLineNumber = "18"
+                  offsetFromSymbolStart = "399">
+               </Location>
+               <Location
+                  uuid = "98C22C8A-F0F2-4C4F-852C-5A265B6270F5 - 47c7e5c5c5878d4c"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "HunterPoke.IngredientDetailViewController.init(coder: __C.NSCoder) -&gt; Swift.Optional&lt;HunterPoke.IngredientDetailViewController&gt;"
+                  moduleName = "HunterPoke"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/aidenzaw/Documents/Computer%20Science/4th%20Year/Senior%20Project%202/HunterPoke/HunterPoke/Controller/IngredientDetailViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "18"
+                  endingLineNumber = "18"
+                  offsetFromSymbolStart = "356">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "34D8BD97-146E-407B-9BB2-84828F19C77A"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "HunterPoke/Controller/MIngredientsViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "34"
+            endingLineNumber = "34"
+            landmarkName = "MIngredientsViewController"
+            landmarkType = "3">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "75B97131-4D9C-4201-9027-A569B02330D6"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "HunterPoke/Controller/Staff/AddWasteViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "113"
+            endingLineNumber = "113"
+            landmarkName = "record(_:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "5DBE7F31-9B5A-4234-8FD3-86C6FE78541C"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "HunterPoke/Controller/MRecordsViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "496"
+            endingLineNumber = "496"
+            landmarkName = "tableView(_:cellForRowAt:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "D45CA69E-077D-4B37-9CAC-91EF0FA5A66F"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "HunterPoke/Controller/MDashboardViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "365"
+            endingLineNumber = "365"
+            landmarkName = "branchSelected(_:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
 </Bucket>

@@ -6,27 +6,29 @@
 //
 
 import UIKit
-
-struct TempIngredient {
-    var name: String = ""
-    var yield: Int = 0
-    var beginningBalance: Int = 0
-    var endingBalance: Int = 0
-    var isFavorite: Bool = true
-    var image: UIImage = UIImage(named: "dummy_salmon")!
-}
+import RealmSwift
 
 class DashboardViewController: UIViewController {
     
-    var ingredients: [TempIngredient] = [
-        TempIngredient(name: "Salmon", yield: 90, beginningBalance: 12000, endingBalance: 10000, isFavorite: true),
-        TempIngredient(name: "Tuna", yield: 88, beginningBalance: 9000, endingBalance: 9000, isFavorite: false),
-        TempIngredient(name: "Edammame", yield: 99, beginningBalance: 300, endingBalance: 250, isFavorite: true)
-    ]
-    
-    @IBOutlet weak var shortCutCollectionView: UICollectionView!
     @IBOutlet weak var logoImageView: UIImageView!
-
+    
+    @IBOutlet weak var groupTabCollectionView: UICollectionView!
+    @IBOutlet weak var ingredientsCollectionView: UICollectionView!
+    
+    var syncedRealm: Realm!
+    var selectedGroup: Group!
+    var groups: Results<Group>? {
+        didSet {
+            groupTabCollectionView.reloadData()
+        }
+    }
+    
+    var currentIngredients: List<Ingredient>? {
+        didSet {
+            ingredientsCollectionView.reloadData()
+        }
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.view.setNeedsLayout()
@@ -34,46 +36,68 @@ class DashboardViewController: UIViewController {
         
         logoImageView.layer.cornerRadius = logoImageView.frame.width / 2
         
-        shortCutCollectionView.delegate = self
-        shortCutCollectionView.dataSource = self
-        shortCutCollectionView.register(UINib(nibName: "FavoriteCollectionViewCell", bundle: nil), forCellWithReuseIdentifier: "favoriteIngredientCell")
+        groupTabCollectionView.register(UINib(nibName: "TabButtonCollectionViewCell", bundle: nil), forCellWithReuseIdentifier: TabButtonCollectionViewCell.identifier)
+        ingredientsCollectionView.register(UINib(nibName: "FavoriteCollectionViewCell", bundle: nil), forCellWithReuseIdentifier: FavoriteCollectionViewCell.identifier)
+        
     }
 }
 
 extension DashboardViewController: UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
-    
+
     func numberOfSections(in collectionView: UICollectionView) -> Int {
         return 1
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return ingredients.count
-    }
-    
-    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let currentIngredient = ingredients[indexPath.row]
-        let favoriteCell = collectionView.dequeueReusableCell(withReuseIdentifier: "favoriteIngredientCell", for: indexPath) as! FavoriteCollectionViewCell
-        
-        favoriteCell.yieldLabel.text = "\(currentIngredient.yield)"
-        favoriteCell.ingredientName.text = currentIngredient.name
-        favoriteCell.beginningBalanceLabel.text = "\(currentIngredient.beginningBalance)"
-        favoriteCell.endingBalanceLabel.text = "\(currentIngredient.endingBalance)"
-        
-        if currentIngredient.isFavorite {
-            favoriteCell.favoriteIcon.image = UIImage(systemName: "heart.fill")
+        if collectionView.tag == 0 {
+            return groups?.count ?? 0
         } else {
-            favoriteCell.favoriteIcon.image = UIImage(systemName: "heart")
+            return currentIngredients?.count ?? 0
         }
-        
-        return favoriteCell
     }
-    
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        if collectionView.tag == 0 {
+            let group = groups![indexPath.row]
+            let tabButtonCollectionCell = collectionView.dequeueReusableCell(withReuseIdentifier: TabButtonCollectionViewCell.identifier, for: indexPath) as! TabButtonCollectionViewCell
+            tabButtonCollectionCell.button.titleLabel!.text = group.name
+            
+            if indexPath.row == 0 {
+                tabButtonCollectionCell.button.backgroundColor = UIColor(named: K.Colors.primary)
+            } else {
+                tabButtonCollectionCell.button.backgroundColor = UIColor(named: K.Colors.gray2)
+            }
+            return tabButtonCollectionCell
+        } else {
+            
+            let ingredient = currentIngredients![indexPath.row]
+            let favoriteCollectionCell = collectionView.dequeueReusableCell(withReuseIdentifier: FavoriteCollectionViewCell.identifier, for: indexPath) as! FavoriteCollectionViewCell
+            favoriteCollectionCell.ingredientName.text = ingredient.name
+            // The rest data population
+            
+            return favoriteCollectionCell
+        }
+    }
+
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         return CGSize(width: collectionView.frame.width / 2, height: collectionView.frame.height - 20)
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         return 0
     }
+
+}
+
+// MARK: - Realm
+extension DashboardViewController {
     
+
+    func fetchGroups() {
+        self.groups = syncedRealm.objects(Group.self)
+        if self.groups!.count > 0 {
+            selectedGroup = self.groups!.first!
+            currentIngredients = self.groups!.first!.ingredients
+        }
+    }
 }

@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>Acce</key>
+	<string></string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Quicksand-Bold</string>
@@ -34,7 +36,7 @@
 					<key>UISceneDelegateClassName</key>
 					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
 					<key>UISceneStoryboardFile</key>
-					<string>Manager</string>
+					<string>Staff</string>
 				</dict>
 			</array>
 		</dict>

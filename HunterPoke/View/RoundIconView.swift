@@ -11,7 +11,7 @@ import UIKit
 @IBDesignable
 class RoundIconView: UIView {
     
-    fileprivate var secondLayer: UIView = UIView(frame: CGRect.zero)
+    fileprivate var topLayer: UIView = UIView(frame: CGRect.zero)
     fileprivate var iconImageView: UIImageView = UIImageView(frame: CGRect.zero)
     
     @IBInspectable public var iconImage: UIImage = UIImage(systemName: "questionmark")! {
@@ -25,9 +25,11 @@ class RoundIconView: UIView {
         didSet {
             softColor = mainColor.withAlphaComponent(mainColor.cgColor.alpha / 2)
             backgroundColor = softColor
-            secondLayer.backgroundColor = mainColor
+            topLayer.backgroundColor = mainColor
         }
     }
+    
+    @IBInspectable public var iconSizePercent: CGFloat = 0.7
     
     private var softColor: UIColor!
     
@@ -44,24 +46,25 @@ class RoundIconView: UIView {
     private func setup() {
         self.makeCircleShape()
         self.backgroundColor = softColor
-        secondLayer.translatesAutoresizingMaskIntoConstraints = false
-        secondLayer.backgroundColor = mainColor
-        secondLayer.makeCircleShape()
+        topLayer.translatesAutoresizingMaskIntoConstraints = false
+        topLayer.backgroundColor = mainColor
+        topLayer.makeCircleShape()
         
-        self.addSubview(secondLayer)
-        secondLayer.widthAnchor.constraint(equalTo: self.widthAnchor, multiplier: 0.85).isActive = true
-        secondLayer.heightAnchor.constraint(equalTo: self.heightAnchor, multiplier: 0.85).isActive = true
-        secondLayer.centerXAnchor.constraint(equalTo: self.centerXAnchor).isActive = true
-        secondLayer.centerYAnchor.constraint(equalTo: self.centerYAnchor).isActive = true
+        self.addSubview(topLayer)
+        topLayer.widthAnchor.constraint(equalTo: self.widthAnchor, multiplier: 0.85).isActive = true
+        topLayer.heightAnchor.constraint(equalTo: self.heightAnchor, multiplier: 0.85).isActive = true
+        topLayer.centerXAnchor.constraint(equalTo: self.centerXAnchor).isActive = true
+        topLayer.centerYAnchor.constraint(equalTo: self.centerYAnchor).isActive = true
         
         iconImageView.image = iconImage
         iconImageView.contentMode = .scaleAspectFit
-        secondLayer.addSubview(iconImageView)
+        
+        topLayer.addSubview(iconImageView)
         iconImageView.translatesAutoresizingMaskIntoConstraints = false
-        iconImageView.widthAnchor.constraint(equalTo: secondLayer.widthAnchor, multiplier: 0.7).isActive = true
-        iconImageView.heightAnchor.constraint(equalTo: secondLayer.heightAnchor, multiplier: 0.7).isActive = true
-        iconImageView.centerXAnchor.constraint(equalTo: secondLayer.centerXAnchor).isActive = true
-        iconImageView.centerYAnchor.constraint(equalTo: secondLayer.centerYAnchor).isActive = true
+        iconImageView.widthAnchor.constraint(equalTo: topLayer.widthAnchor, multiplier: iconSizePercent).isActive = true
+        iconImageView.heightAnchor.constraint(equalTo: topLayer.heightAnchor, multiplier: iconSizePercent).isActive = true
+        iconImageView.centerXAnchor.constraint(equalTo: topLayer.centerXAnchor).isActive = true
+        iconImageView.centerYAnchor.constraint(equalTo: topLayer.centerYAnchor).isActive = true
     
     }
     

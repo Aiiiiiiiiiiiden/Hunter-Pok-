@@ -317,10 +317,10 @@
         <image name="Parcel.Arrow" width="24" height="22"/>
         <image name="heart.fill" catalog="system" width="128" height="109"/>
         <namedColor name="Background Color">
-            <color red="0.97600001096725464" green="0.97600001096725464" blue="0.97600001096725464" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.97647058823529409" green="0.97647058823529409" blue="0.97647058823529409" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Button Background">
-            <color red="0.9649999737739563" green="0.9649999737739563" blue="0.9649999737739563" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.96470588235294119" green="0.96470588235294119" blue="0.96470588235294119" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Orange">
             <color red="0.99599999189376831" green="0.48600000143051147" blue="0.29399999976158142" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

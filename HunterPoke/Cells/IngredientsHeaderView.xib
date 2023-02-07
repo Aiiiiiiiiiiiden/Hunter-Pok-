@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Quicksand-SemiBold.ttf">
+            <string>Quicksand-SemiBold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionReusableView opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="ingredientsHeader" id="U6b-Vx-4bR" customClass="IngredientsHeaderView" customModule="HunterPoke" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="114"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gAk-Mw-yIS">
+                    <rect key="frame" x="0.0" y="0.0" width="320" height="114"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hsF-y4-Q6k">
+                            <rect key="frame" x="0.0" y="49.5" width="58" height="27.5"/>
+                            <fontDescription key="fontDescription" name="Quicksand-SemiBold" family="Quicksand" pointSize="22"/>
+                            <color key="textColor" name="Gray 2"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rGe-rb-gCr">
+                            <rect key="frame" x="0.0" y="92" width="320" height="2"/>
+                            <color key="backgroundColor" name="Gray 4"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="2" id="d1i-Bu-kah"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="trailing" secondItem="rGe-rb-gCr" secondAttribute="trailing" id="J9X-Ve-srJ"/>
+                        <constraint firstItem="rGe-rb-gCr" firstAttribute="top" secondItem="hsF-y4-Q6k" secondAttribute="bottom" constant="15" id="NFw-8k-8D5"/>
+                        <constraint firstAttribute="bottom" secondItem="rGe-rb-gCr" secondAttribute="bottom" constant="20" id="arF-wL-o9q"/>
+                        <constraint firstItem="hsF-y4-Q6k" firstAttribute="leading" secondItem="gAk-Mw-yIS" secondAttribute="leading" id="p5A-1A-gbp"/>
+                        <constraint firstItem="rGe-rb-gCr" firstAttribute="leading" secondItem="gAk-Mw-yIS" secondAttribute="leading" id="u4n-6t-ZDm"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="VXr-Tz-HHm"/>
+            <constraints>
+                <constraint firstItem="gAk-Mw-yIS" firstAttribute="top" secondItem="U6b-Vx-4bR" secondAttribute="top" id="9He-RT-Qn9"/>
+                <constraint firstItem="gAk-Mw-yIS" firstAttribute="leading" secondItem="VXr-Tz-HHm" secondAttribute="leading" id="Jfv-gb-YLV"/>
+                <constraint firstAttribute="bottom" secondItem="gAk-Mw-yIS" secondAttribute="bottom" id="UAl-Mk-22D"/>
+                <constraint firstItem="VXr-Tz-HHm" firstAttribute="trailing" secondItem="gAk-Mw-yIS" secondAttribute="trailing" id="bVJ-gx-rjZ"/>
+            </constraints>
+            <connections>
+                <outlet property="headerLabel" destination="hsF-y4-Q6k" id="atf-ny-d9R"/>
+            </connections>
+            <point key="canvasLocation" x="137.68115942028987" y="75.669642857142847"/>
+        </collectionReusableView>
+    </objects>
+    <resources>
+        <namedColor name="Gray 2">
+            <color red="0.63921568627450975" green="0.63921568627450975" blue="0.63921568627450975" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Gray 4">
+            <color red="0.96470588235294119" green="0.96470588235294119" blue="0.96470588235294119" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

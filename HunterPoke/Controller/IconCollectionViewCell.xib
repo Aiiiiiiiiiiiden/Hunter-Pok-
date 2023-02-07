@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="iconCollectionCell" id="gTV-IL-0wX" customClass="IconCollectionViewCell" customModule="HunterPoke" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="154" height="143"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="154" height="143"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Icon_Salmon" translatesAutoresizingMaskIntoConstraints="NO" id="vPN-qI-efF">
+                        <rect key="frame" x="0.0" y="0.0" width="154" height="143"/>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                <real key="value" value="5"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </imageView>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="vPN-qI-efF" secondAttribute="bottom" id="VJL-8p-1vz"/>
+                <constraint firstItem="vPN-qI-efF" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="b0M-XF-B36"/>
+                <constraint firstAttribute="trailing" secondItem="vPN-qI-efF" secondAttribute="trailing" id="ckP-RC-vYj"/>
+                <constraint firstItem="vPN-qI-efF" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="eEz-0b-YKH"/>
+            </constraints>
+            <size key="customSize" width="154" height="143"/>
+            <connections>
+                <outlet property="iconImageView" destination="vPN-qI-efF" id="gfy-an-n1s"/>
+            </connections>
+            <point key="canvasLocation" x="213.04347826086959" y="126.89732142857142"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="Icon_Salmon" width="480" height="480"/>
+    </resources>
+</document>

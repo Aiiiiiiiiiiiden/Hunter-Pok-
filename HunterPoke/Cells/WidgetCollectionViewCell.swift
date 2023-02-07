@@ -7,16 +7,13 @@
 
 import UIKit
 
-enum InventoryType {
-    case RawMaterial, Preparation
-}
 
-enum RecordType {
+enum RandomType {
     case EndingBalance, Waste, Import, Export
 }
 
 protocol WidgetViewControllerProtocol {
-    func showRecordView(ofType inventoryType: InventoryType, forRecord recordType: RecordType)
+    func showRecordView(ofType inventoryType: InventoryType, forRecord recordType: RandomType)
 }
 
 class WidgetCollectionViewCell: UICollectionViewCell {
@@ -30,7 +27,7 @@ class WidgetCollectionViewCell: UICollectionViewCell {
     @IBOutlet weak var trailingPaddingConstraint: NSLayoutConstraint!
     
     var inventoryType: InventoryType!
-    var recordType: RecordType!
+    var recordType: RandomType!
     var widgetViewControllerProtocolDelegate: WidgetViewControllerProtocol!
     
     var widgetThemeColor: UIColor = .systemGreen {
@@ -47,7 +44,7 @@ class WidgetCollectionViewCell: UICollectionViewCell {
 
     @IBAction func addRecord(_ sender: UIButton) {
         jiggle(sender: sender)
-        widgetViewControllerProtocolDelegate.showRecordView(ofType: .Preparation, forRecord: .EndingBalance)
+        widgetViewControllerProtocolDelegate.showRecordView(ofType: .Prepared, forRecord: .EndingBalance)
     }
     
     private func jiggle(sender: UIButton) {

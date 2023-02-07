@@ -1,30 +1,42 @@
 PODS:
+  - iOSDropDown (0.4.0)
+  - LGButton (1.1.6)
   - Realm (10.28.7):
     - Realm/Headers (= 10.28.7)
   - Realm/Headers (10.28.7)
   - RealmSwift (10.28.7):
     - Realm (= 10.28.7)
   - SnapKit (5.0.1)
+  - SwiftLoader (1.0.0)
   - SwiftyMenu (1.0.1):
     - SnapKit (~> 5.0.1)
 
 DEPENDENCIES:
+  - iOSDropDown
+  - LGButton
   - RealmSwift (~> 10)
+  - SwiftLoader (= 1.0.0)
   - SwiftyMenu (~> 1.0.1)
 
 SPEC REPOS:
   trunk:
+    - iOSDropDown
+    - LGButton
     - Realm
     - RealmSwift
     - SnapKit
+    - SwiftLoader
     - SwiftyMenu
 
 SPEC CHECKSUMS:
+  iOSDropDown: ce9daa584eaa5567cafc1b633e3cc7eb6d9cea42
+  LGButton: 9f0a7f9d3030e3f504108342f6b66d64a429371b
   Realm: d1d5ad078b9c1d22f99f7f7f2e692b548b518f24
   RealmSwift: 7c38e0acca7d3df9cc60d79c073ef68245351d0e
   SnapKit: 97b92857e3df3a0c71833cce143274bf6ef8e5eb
+  SwiftLoader: f12f3a6fb42576862a3a5eb80c7e59fc881b6982
   SwiftyMenu: bffdad1aa7de3a5faf3dc218c989b112a804299b
 
-PODFILE CHECKSUM: eac381925251095d4749e0f661affd8c083416e2
+PODFILE CHECKSUM: 8888d5921be0299b2634630846be61022c30693d
 
 COCOAPODS: 1.11.3

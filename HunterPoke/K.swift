@@ -10,9 +10,15 @@ import UIKit
 
 struct K {
     
+    struct UserDefaultKeys {
+        static let email = "email"
+        static let partition = "partition"
+        static let password = "password"
+    }
+    
     struct Fonts {
         static let quicksand_bold = "Quicksand-Bold"
-        static let quicksand_semibold = "Quicksand-SemiBold"
+        static let quicksand_semibold = "Quicksand-Semibold"
     }
     
     struct Segues {
