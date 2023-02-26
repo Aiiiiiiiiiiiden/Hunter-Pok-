@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="cDu-Mt-RHI">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="cDu-Mt-RHI">
     <device id="ipad10_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
@@ -1041,7 +1041,7 @@
                                 </userDefinedRuntimeAttributes>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0Ih-gl-PQS" customClass="JigglyButton" customModule="HunterPoke" customModuleProvider="target">
-                                <rect key="frame" x="30" y="329" width="122.5" height="50"/>
+                                <rect key="frame" x="30" y="329" width="114.5" height="50"/>
                                 <color key="backgroundColor" name="Primary"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="6IJ-Bv-gwY"/>
@@ -1052,7 +1052,7 @@
                                     <attributedString key="attributedTitle">
                                         <fragment content="Properties">
                                             <attributes>
-                                                <font key="NSFont" size="20" name="Quicksand-SemiBold"/>
+                                                <font key="NSFont" metaFont="system" size="20"/>
                                             </attributes>
                                         </fragment>
                                     </attributedString>
@@ -1067,7 +1067,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Jdh-5A-CAG" customClass="JigglyButton" customModule="HunterPoke" customModuleProvider="target">
-                                <rect key="frame" x="172.5" y="329" width="131.5" height="50"/>
+                                <rect key="frame" x="164.5" y="329" width="122" height="50"/>
                                 <color key="backgroundColor" name="Gray 5"/>
                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
@@ -1075,7 +1075,7 @@
                                     <attributedString key="attributedTitle">
                                         <fragment content="Ingredients">
                                             <attributes>
-                                                <font key="NSFont" size="20" name="Quicksand-SemiBold"/>
+                                                <font key="NSFont" metaFont="system" size="20"/>
                                             </attributes>
                                         </fragment>
                                     </attributedString>
@@ -1534,7 +1534,7 @@
             <objects>
                 <viewController id="CbN-zF-5az" customClass="PropertiesViewController" customModule="HunterPoke" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="4p2-O0-h2w">
-                        <rect key="frame" x="0.0" y="0.0" width="700" height="662.5"/>
+                        <rect key="frame" x="0.0" y="0.0" width="700" height="661"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8Hk-9G-74f">
@@ -1601,11 +1601,11 @@
             <objects>
                 <viewController id="VkI-PX-8b5" customClass="GroupIngredientsViewController" customModule="HunterPoke" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="mlZ-qt-pDD">
-                        <rect key="frame" x="0.0" y="0.0" width="700" height="662.5"/>
+                        <rect key="frame" x="0.0" y="0.0" width="700" height="661"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="3bh-GO-inT">
-                                <rect key="frame" x="20" y="24" width="660" height="638.5"/>
+                                <rect key="frame" x="20" y="24" width="660" height="637"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="zga-CV-SVC">
                                     <size key="itemSize" width="128" height="128"/>
@@ -2612,11 +2612,11 @@
             <objects>
                 <viewController id="8CV-87-ZtD" customClass="MIngredientGeneralViewController" customModule="HunterPoke" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="4an-LD-wh4">
-                        <rect key="frame" x="0.0" y="0.0" width="700" height="627.5"/>
+                        <rect key="frame" x="0.0" y="0.0" width="700" height="626"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jCZ-Ku-5JI">
-                                <rect key="frame" x="0.0" y="587.5" width="700" height="40"/>
+                                <rect key="frame" x="0.0" y="586" width="700" height="40"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="RsP-An-1Zr"/>
                                 </constraints>
@@ -2630,7 +2630,7 @@
                                 </connections>
                             </button>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="EzJ-aM-6eH">
-                                <rect key="frame" x="0.0" y="24" width="700" height="543.5"/>
+                                <rect key="frame" x="0.0" y="24" width="700" height="542"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="40" translatesAutoresizingMaskIntoConstraints="NO" id="2SR-dp-hO1">
                                         <rect key="frame" x="0.0" y="0.0" width="700" height="657"/>
@@ -2856,13 +2856,13 @@
                                                                         <rect key="frame" x="0.0" y="0.0" width="700" height="228"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Standard Yield" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="i1g-oC-n22">
-                                                                                <rect key="frame" x="20" y="20" width="121" height="21.5"/>
+                                                                                <rect key="frame" x="20" y="20" width="121" height="135.5"/>
                                                                                 <fontDescription key="fontDescription" name="Quicksand-Bold" family="Quicksand" pointSize="17"/>
                                                                                 <color key="textColor" name="Primary"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LSB-kH-H6E">
-                                                                                <rect key="frame" x="20" y="61.5" width="660" height="146.5"/>
+                                                                                <rect key="frame" x="20" y="175.5" width="660" height="32.5"/>
                                                                                 <fontDescription key="fontDescription" name="Quicksand-Bold" family="Quicksand" pointSize="26"/>
                                                                                 <nil key="textColor"/>
                                                                                 <nil key="highlightedColor"/>
@@ -2893,13 +2893,13 @@
                                                                         <rect key="frame" x="0.0" y="0.0" width="700" height="228"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Standard Gram Per Sales" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kfm-3a-9sz">
-                                                                                <rect key="frame" x="20" y="20" width="208" height="21.5"/>
+                                                                                <rect key="frame" x="20" y="20" width="208" height="135.5"/>
                                                                                 <fontDescription key="fontDescription" name="Quicksand-Bold" family="Quicksand" pointSize="17"/>
                                                                                 <color key="textColor" name="Primary"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EAd-hS-5oG">
-                                                                                <rect key="frame" x="20" y="61.5" width="660" height="146.5"/>
+                                                                                <rect key="frame" x="20" y="175.5" width="660" height="32.5"/>
                                                                                 <fontDescription key="fontDescription" name="Quicksand-Bold" family="Quicksand" pointSize="26"/>
                                                                                 <nil key="textColor"/>
                                                                                 <nil key="highlightedColor"/>
@@ -2996,7 +2996,7 @@
             <objects>
                 <viewController id="p0g-BR-GJt" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="cyd-cT-4HR">
-                        <rect key="frame" x="0.0" y="0.0" width="700" height="627.5"/>
+                        <rect key="frame" x="0.0" y="0.0" width="700" height="626"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <viewLayoutGuide key="safeArea" id="UYd-St-PHk"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -3590,53 +3590,14 @@
         </scene>
     </scenes>
     <designables>
-        <designable name="0Ih-gl-PQS">
-            <size key="intrinsicContentSize" width="122.5" height="39"/>
-        </designable>
-        <designable name="1pY-xO-NWS">
-            <size key="intrinsicContentSize" width="135" height="39"/>
-        </designable>
-        <designable name="AU5-dA-jLa">
-            <size key="intrinsicContentSize" width="178" height="25"/>
-        </designable>
-        <designable name="Bqi-JW-93y">
-            <size key="intrinsicContentSize" width="149" height="25"/>
-        </designable>
-        <designable name="Bxo-8w-6t2">
-            <size key="intrinsicContentSize" width="100" height="39"/>
-        </designable>
-        <designable name="Co9-md-07m">
-            <size key="intrinsicContentSize" width="-1" height="56"/>
-        </designable>
         <designable name="EdA-8A-drO">
             <size key="intrinsicContentSize" width="304" height="35.5"/>
         </designable>
         <designable name="HqQ-PW-VWI">
             <size key="intrinsicContentSize" width="10" height="10"/>
         </designable>
-        <designable name="JJb-U3-0Ib">
-            <size key="intrinsicContentSize" width="88" height="25"/>
-        </designable>
-        <designable name="Jdh-5A-CAG">
-            <size key="intrinsicContentSize" width="131.5" height="39"/>
-        </designable>
-        <designable name="Q1K-f1-LWj">
-            <size key="intrinsicContentSize" width="-1" height="65"/>
-        </designable>
         <designable name="TDk-f6-hpK">
             <size key="intrinsicContentSize" width="353" height="35.5"/>
-        </designable>
-        <designable name="b5a-iK-rLm">
-            <size key="intrinsicContentSize" width="178" height="25"/>
-        </designable>
-        <designable name="eCe-pM-wTO">
-            <size key="intrinsicContentSize" width="149" height="25"/>
-        </designable>
-        <designable name="jyq-z7-dec">
-            <size key="intrinsicContentSize" width="88" height="25"/>
-        </designable>
-        <designable name="lX3-Bd-ggn">
-            <size key="intrinsicContentSize" width="-1" height="56"/>
         </designable>
         <designable name="lZq-Nr-sd0">
             <size key="intrinsicContentSize" width="353" height="35.5"/>

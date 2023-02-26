@@ -500,32 +500,12 @@ extension MRecordsViewController: UITableViewDelegate, UITableViewDataSource {
 //            if inventory == .RawMaterial
             
             let usageRecordCell = tableView.dequeueReusableCell(withIdentifier: UsageRecordTableViewCell.identifier, for: indexPath) as! UsageRecordTableViewCell
-
-            let rmUsage = currentRMUsages[indexPath.row]
+            let rmUsage: RM_Usage = currentRMUsages[indexPath.row]
             
-            let dateString = "\(MyDateFormatter.shared.getFormattedDateString(of: rmUsage.date, with: .recordDate))"
-            let timeString = "\(MyDateFormatter.shared.getFormattedDateString(of: rmUsage.date, with: .recordTime))"
-            let dateTimeString = "\(dateString) (\(timeString))"
-            
-            usageRecordCell.beginningBalanceLabel.text = "\(rmUsage.beginningBalance)"
-            
-            
-            if rmUsage.endingBalance == nil {
-                usageRecordCell.endingBalanceLabel.text = "--.--"
-                usageRecordCell.usageLabel.text = "--.--"
-            } else {
-                usageRecordCell.endingBalanceLabel.text = "\(rmUsage.endingBalance!)"
-                usageRecordCell.usageLabel.text = "\(rmUsage.usageAmount!)"
-            }
-        
-            print("Usage Create Date: \(dateTimeString)")
-            print("Usage Actual Date: \(rmUsage.date)")
-            print("Date: \(rmUsage.date.formatted(date: .long, time: .shortened))")
-            
-            usageRecordCell.createDateTimeLabel.text = "\(dateTimeString)"
-            usageRecordCell.indexPath = indexPath
             usageRecordCell.resizeDelegate = self
             usageRecordCell.isExpanded = false
+            usageRecordCell.bind(usage: rmUsage, indexPath: indexPath)
+
             return usageRecordCell
             
         case .Import:
@@ -553,7 +533,9 @@ extension MRecordsViewController: UITableViewDelegate, UITableViewDataSource {
             wasteRecordCell.reasonLabel.text = rmWaste.reason
             wasteRecordCell.indexPath = indexPath
             
+            wasteRecordCell.resizeDelegate = self
             wasteRecordCell.isExpanded = true
+            print("XXX WasteRecord id: \(rmWaste.id)")
             
             return wasteRecordCell
             
@@ -611,6 +593,37 @@ extension MRecordsViewController: ResizeTableViewCellProtocol {
             fatalError()
         }
     }
+}
+
+extension MRecordsViewController: RecordTableViewCellDelegate {
+    
+    func editRecordRM(_ sender: UITableViewCell, recordType: RecordType, indexPath: IndexPath) {
+        switch recordType {
+        case .Usage:
+            print("hello")
+        case .Import:
+            print("hello")
+        case .Export:
+            print("hello")
+        case .Waste:
+            print("hello")
+        case .Preparations:
+            print("hello")
+        }
+    }
+    
+    func deleteRecordRM(_ sender: UITableViewCell, recordType: RecordType, indexPath: IndexPath) {
+    
+    }
+    
+    func editRecordPRP(_ sender: UITableViewCell, recordType: RecordType, indexPath: IndexPath) {
+        
+    }
+    
+    func deleteRecordPRP(_ sender: UITableViewCell, recordType: RecordType, indexPath: IndexPath) {
+        
+    }
+    
 }
 
 

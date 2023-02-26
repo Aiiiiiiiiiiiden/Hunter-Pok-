@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol ResizeTableViewCellProtocol {
+    func resize(from indexPath: IndexPath)
+}
+
 class ImportRecordTableViewCell: UITableViewCell {
     
     @IBOutlet weak var containerView: UIView!
@@ -61,8 +65,4 @@ class ImportRecordTableViewCell: UITableViewCell {
     @IBAction func tappedResizeCell(_ sender: Any) {
         resizeDelegate.resize(from: indexPath)
     }
-}
-
-protocol ResizeTableViewCellProtocol {
-    func resize(from indexPath: IndexPath)
 }

@@ -91,8 +91,6 @@ class MDashboardViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        dateLabel.text = "\(MyDateFormatter.shared.getFormattedDateString(of: Date(), with: .titleDateFormat))"
-        
         emquartierButton.selectionState = true
         prepareCollectionViews()
         prepareBranchButtons()
@@ -114,6 +112,9 @@ class MDashboardViewController: UIViewController {
         }
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        dateLabel.text = "\(MyDateFormatter.shared.getFormattedDateString(of: Date(), with: .titleDateFormat))"
+    }t
     
     func prepareCollectionViews() {
         

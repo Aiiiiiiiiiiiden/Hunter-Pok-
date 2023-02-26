@@ -26,6 +26,8 @@ class UsageRecordTableViewCell: UITableViewCell {
     let cellExpandHeight: CGFloat = 230
     let cellCollapsedHeight: CGFloat = 110
     
+    weak var delegate: RecordTableViewCellDelegate?
+    
     var resizeDelegate: ResizeTableViewCellProtocol!
     var indexPath: IndexPath!
     var isExpanded: Bool = true {
@@ -45,6 +47,30 @@ class UsageRecordTableViewCell: UITableViewCell {
         isExpanded = true
     }
     
+    func bind(usage: RM_Usage, indexPath: IndexPath) {
+        let dateString = MyDateFormatter.shared.getFormattedDateString(of: usage.date, with: .recordDate)
+        let timeString = MyDateFormatter.shared.getFormattedDateString(of: usage.date, with: .recordTime)
+        let dateTimeText = "\(dateString) (\(timeString))"
+        
+        self.beginningBalanceLabel.text = "\(usage.beginningBalance)"
+        self.createDateTimeLabel.text = dateTimeText
+        self.indexPath = indexPath
+        self.endingBalanceLabel.text = "--.--"
+        self.usageLabel.text = "--.--"
+        
+        guard let endingBalance = usage.endingBalance,
+              let usageAmount = usage.usageAmount else {
+            return
+        }
+        
+        self.endingBalanceLabel.text = "\(endingBalance)"
+        self.usageLabel.text = "\(usageAmount)"
+        
+    }
+    
+    func bind(usage: PRP_Usage) {
+        
+    }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
@@ -56,7 +82,7 @@ class UsageRecordTableViewCell: UITableViewCell {
     }
     
     @IBAction func tappedEdit(_ sender: Any) {
-        
+        delegate?.editRecordRM(self, recordType: .Usage, indexPath: indexPath)
     }
     
     @IBAction func tappedResizeCell(_ sender: Any) {
