@@ -69,6 +69,8 @@ class AddImportViewController: UIViewController {
                             defaultRealm.add(rmImport)
                         }
                         
+                        NotificationCenter.default.post(name: .RMImportAdded, object: nil)
+                        
                         self.dismiss(animated: true)
                         
                     } catch {

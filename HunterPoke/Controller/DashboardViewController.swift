@@ -36,6 +36,8 @@ class DashboardViewController: UIViewController {
         
         logoImageView.layer.cornerRadius = logoImageView.frame.width / 2
         
+        groupTabCollectionView.tag = 0
+        ingredientsCollectionView.tag = 0
         groupTabCollectionView.register(UINib(nibName: "TabButtonCollectionViewCell", bundle: nil), forCellWithReuseIdentifier: TabButtonCollectionViewCell.identifier)
         ingredientsCollectionView.register(UINib(nibName: "FavoriteCollectionViewCell", bundle: nil), forCellWithReuseIdentifier: FavoriteCollectionViewCell.identifier)
         

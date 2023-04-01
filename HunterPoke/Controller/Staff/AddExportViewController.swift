@@ -72,6 +72,8 @@ class AddExportViewController: UIViewController {
                         }
                         
                         defaultRealm.add(rmExport)
+                        NotificationCenter.default.post(name: .RMExportAdded, object: nil)
+                        
                     } else {
                         let prpExport = PRP_Export()
                         prpExport.ingredientId = ingredientId

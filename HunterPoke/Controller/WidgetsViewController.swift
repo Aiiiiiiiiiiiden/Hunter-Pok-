@@ -39,6 +39,19 @@ protocol ViewRecordsDelegate {
     func viewPrpExports()
 }
 
+
+extension NSNotification.Name {
+    static let ImportAdded = NSNotification.Name("ImportAdded")
+    static let RMImportAdded = NSNotification.Name("RMImportAdded")
+    static let RMWasteAdded = NSNotification.Name("RMWasteAdded")
+    static let RMEndingBalanceAdded = NSNotification.Name("RMEndingBalanceAdded")
+    static let RMExportAdded = NSNotification.Name("RMExportAdded")
+    static let PRPImportAdded = NSNotification.Name("PRPImportAdded")
+    static let PRPWasteAdded = NSNotification.Name("PRPWasteAdded")
+    static let PRPEndingBalanceAdded = NSNotification.Name("PRPEndingBalanceAdded")
+    static let PRPExportAdded = NSNotification.Name("PRPExportAdded")
+}
+
 class WidgetsViewController: UIViewController {
     
     @IBOutlet weak var bbContainerView: UIView!
@@ -93,6 +106,9 @@ class WidgetsViewController: UIViewController {
     var ingredient: Ingredient!
     
     var hasPreparedBalance: Bool = true
+    lazy var predicate: NSCompoundPredicate = {
+        return NSCompoundPredicate(andPredicateWithSubpredicates: [getDatePredicate(date: Date()), getIngredientPredicate(id: ingredient._id)])
+    }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -127,6 +143,15 @@ class WidgetsViewController: UIViewController {
         }
     }
     
+    func prepareRealm() {
+        Task {
+            let config = RealmManager.shared.defaultRealmConfig
+            self.defaultRealm = try await Realm(configuration: config!)
+            print("Default Realm: \(defaultRealm.debugDescription)")
+            prepareRecords()
+            refresh()
+        }
+    }
     
     func prepareViews() {
         guard let group = group else { return }
@@ -143,54 +168,95 @@ class WidgetsViewController: UIViewController {
             hasPreparedBalance = false
         }
         
+        NotificationCenter.default.addObserver(self, selector: #selector(self.didReceiveImportAddNotification), name: .ImportAdded, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.didAddRMImport), name: .RMImportAdded, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.didAddRMExport), name: .RMExportAdded, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.didAddPRPWaste), name: .RMWasteAdded, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.didAddRMEndingBalance), name: .RMEndingBalanceAdded, object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(self.didAddPRPImport), name: .PRPImportAdded, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.didAddPRPExport), name: .PRPExportAdded, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.didAddPRPWaste), name: .PRPExportAdded, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.didAddPRPEndingBalance), name: .PRPEndingBalanceAdded, object: nil)
         
     }
     
-    func prepareRealm() {
-        Task {
-            let config = RealmManager.shared.defaultRealmConfig
-            self.defaultRealm = try await Realm(configuration: config!)
-            print("Default Realm: \(defaultRealm.debugDescription)")
-            prepareRecords()
-            refresh()
-        }
+    @objc func didReceiveImportAddNotification() {
+        self.prepareRecords()
+        self.refreshRMImports()
+        self.refreshPRPImports(imports: prpImports)
+    }
+    
+    @objc func didAddRMImport() {
+        prepareRMImports()
+        refreshRMImports()
+    }
+    
+    @objc func didAddRMExport() {
+        prepareRMExports()
+        refreshRMExports()
+    }
+    
+    @objc func didAddRMWaste() {
+        prepareRMWastes()
+        refreshRMWastes()
+    }
+    
+    @objc func didAddRMEndingBalance() {
+        
+    }
+    
+    
+    @objc func didAddPRPImport() {
+        
+    }
+    
+    @objc func didAddPRPExport() {
+        
+    }
+    
+    @objc func didAddPRPWaste() {
+        
+    }
+    
+    @objc func didAddPRPEndingBalance() {
+        
     }
     
     func prepareRecords() {
+        prepareRMUsages()
+        prepareRMWastes()
+        prepareRMImports()
+        prepareRMExports()
         
-        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [getDatePredicate(date: Date()), getIngredientPredicate(id: ingredient._id)])
+        guard let group = group, group.groupType != .ShelfLife0 else { return }
         
-        self.rmUsages = Array(defaultRealm.objects(RM_Usage.self).filter(predicate))
-        self.rmWastes = Array(defaultRealm.objects(RM_Waste.self).filter(predicate))
-        self.rmImports = Array(defaultRealm.objects(RM_Import.self).filter(predicate))
-        self.rmExports = Array(defaultRealm.objects(RM_Export.self).filter(predicate))
-        
-        print("==========================")
-        print("Fetched Records\n")
-        print("RM_Usages: \(rmUsages.count)")
-        print("RM_Wasetes: \(rmWastes.count)")
-        print("RM_Imports: \(rmImports.count)")
-        print("RM_Exports: \(rmExports.count)")
-        print("==========================")
-        
-        guard let group = group else { return }
-        if group.groupType != .ShelfLife0 {
-            self.prpUsages = Array(defaultRealm.objects(PRP_Usage.self).filter(predicate))
-            self.prpWastes = Array(defaultRealm.objects(PRP_Waste.self).filter(predicate))
-            self.prpImports = Array(defaultRealm.objects(PRP_Import.self).filter(predicate))
-            self.prpExports = Array(defaultRealm.objects(PRP_Export.self).filter(predicate))
-            self.preparations = Array(defaultRealm.objects(Preparation.self).filter(predicate))
-        }
+        self.prpUsages = Array(defaultRealm.objects(PRP_Usage.self).filter(predicate))
+        self.prpWastes = Array(defaultRealm.objects(PRP_Waste.self).filter(predicate))
+        self.prpImports = Array(defaultRealm.objects(PRP_Import.self).filter(predicate))
+        self.prpExports = Array(defaultRealm.objects(PRP_Export.self).filter(predicate))
+        self.preparations = Array(defaultRealm.objects(Preparation.self).filter(predicate))
+    }
+    
+    func prepareRMUsages() {
+        self.rmUsages = Array(defaultRealm.objects(RM_Usage.self).filter(self.predicate))
+    }
+    
+    func prepareRMWastes() {
+        self.rmWastes = Array(defaultRealm.objects(RM_Waste.self).filter(self.predicate))
+    }
+    
+    func prepareRMImports() {
+        self.rmImports = Array(defaultRealm.objects(RM_Import.self).filter(self.predicate))
+    }
+    
+    func prepareRMExports() {
+        self.rmExports = Array(defaultRealm.objects(RM_Export.self).filter(self.predicate))
     }
     
     func getDatePredicate(date: Date) -> NSPredicate {
         let startOfday = MyDateFormatter.shared.getStartofDay(date: date)
         let endOfday = MyDateFormatter.shared.getEndDay(date: date)
-        
-        print(#function)
-        print(startOfday)
-        print(endOfday)
-        
         return NSPredicate(format: "date >= %@ AND date < %@", argumentArray: [startOfday, endOfday])// datePredicate
     }
     
@@ -198,18 +264,9 @@ class WidgetsViewController: UIViewController {
         return NSPredicate(format: "ingredientId == %@", id)
     }
     
-    
     func showRawMaterial(_ state: Bool) {
-        if state {
-            rmContainerView.alpha = 1
-            prpContainerView.alpha = 0
-            
-            rmContainerView.isHidden = false
-            prpContainerView.isHidden = true
-            
-            rmContainerView.isUserInteractionEnabled = true
-            prpContainerView.isUserInteractionEnabled = false
-        } else {
+        
+        guard state else {
             rmContainerView.alpha = 0
             prpContainerView.alpha = 1
             
@@ -218,15 +275,25 @@ class WidgetsViewController: UIViewController {
             
             rmContainerView.isUserInteractionEnabled = false
             prpContainerView.isUserInteractionEnabled = true
+            return
         }
+        
+        rmContainerView.alpha = 1
+        prpContainerView.alpha = 0
+        
+        rmContainerView.isHidden = false
+        prpContainerView.isHidden = true
+        
+        rmContainerView.isUserInteractionEnabled = true
+        prpContainerView.isUserInteractionEnabled = false
     }
     
     func refresh() {
         
-        refreshRMUsages(usages: rmUsages)
-        refreshRMWastes(wastes: rmWastes)
-        refreshRMImports(imports: rmImports)
-        refreshRMExports(exports: rmExports)
+        refreshRMUsages()
+        refreshRMWastes()
+        refreshRMImports()
+        refreshRMExports()
         
         if hasPreparedBalance {
             refreshPRPUsages(usages: prpUsages)
@@ -239,36 +306,9 @@ class WidgetsViewController: UIViewController {
     
     // MARK: - Raw Material
     
-    func refreshRMUsages(usages: [RM_Usage]) {
+    func refreshRMUsages() {
         
-        if !usages.isEmpty {
-            
-            let rmUsage = usages.first!
-            
-            print("================")
-            print("Today RM_Usage:")
-            print("Beginning Balance: \(rmUsage.beginningBalance)")
-            print("Created Date: \(MyDateFormatter.shared.getFormattedDateString(of: rmUsage.date, with: .databaseType))")
-            print("================")
-            
-            let beginning = rmUsage.beginningBalance
-            let ending = rmUsage.endingBalance
-            
-            DispatchQueue.main.async {
-                
-                self.rmBeginningBalance.text = "\(beginning)"
-                
-                if let ending = ending {
-                    self.rmEndingBalance.text = "\(ending)"
-                } else {
-                    self.rmEndingBalance.text = "--.--"
-                }
-                
-                self.rmUsage.text = "\(rmUsage.usageAmount ?? 0.0)"
-            }
-            
-        } else {
-            
+        guard !rmUsages.isEmpty else {
             let oldRMUsages = defaultRealm.objects(RM_Usage.self).filter(getIngredientPredicate(id: ingredient._id))
             let recentRMUsage = oldRMUsages.sorted(byKeyPath: "date", ascending: false).first!
             let newRMUsage = RM_Usage()
@@ -277,13 +317,9 @@ class WidgetsViewController: UIViewController {
             newRMUsage.partition = RealmManager.shared.partition
             
             if recentRMUsage.endingBalance == nil {
-                
                 newRMUsage.beginningBalance = recentRMUsage.beginningBalance
-                
             } else {
-                
                 newRMUsage.beginningBalance = recentRMUsage.endingBalance!
-                
             }
             
             do {
@@ -291,34 +327,52 @@ class WidgetsViewController: UIViewController {
                     defaultRealm.add(newRMUsage)
                 }
                 
-                refreshRMUsages(usages: [newRMUsage])
-                
+                self.rmUsages = [newRMUsage]
+                refreshRMUsages()
             } catch {
                 print("Error adding new rm_usage")
                 print(error.localizedDescription)
             }
+            
+            return
+        }
+        
+        let rmUsage = rmUsages.first!
+        let beginning = rmUsage.beginningBalance
+        let ending = rmUsage.endingBalance
+        
+        DispatchQueue.main.async {
+            self.rmBeginningBalance.text = "\(beginning)"
+            self.rmUsage.text = "\(rmUsage.usageAmount ?? 0.0)"
+            
+            guard let ending = ending else {
+                self.rmEndingBalance.text = "--.--"
+                return
+            }
+            
+            self.rmEndingBalance.text = "\(ending)"
         }
     }
     
-    func refreshRMWastes(wastes: [RM_Waste]) {
+    func refreshRMWastes() {
         var totalWaste = 0.0
-        for waste in wastes {
+        for waste in rmWastes {
             totalWaste += waste.amount
         }
         rmWaste.text = "\(totalWaste)"
     }
     
-    func refreshRMImports(imports: [RM_Import]) {
+    func refreshRMImports() {
         var totalImport = 0.0
-        for myImport in imports {
+        for myImport in rmImports {
             totalImport += myImport.total_amount
         }
         rmImport.text = "\(totalImport)"
     }
     
-    func refreshRMExports(exports: [RM_Export]) {
+    func refreshRMExports() {
         var totalExport = 0.0
-        for export in exports {
+        for export in rmExports {
             totalExport += export.total_amount
         }
         rmExport.text = "\(totalExport)"

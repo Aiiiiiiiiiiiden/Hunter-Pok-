@@ -114,7 +114,7 @@ class MDashboardViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         dateLabel.text = "\(MyDateFormatter.shared.getFormattedDateString(of: Date(), with: .titleDateFormat))"
-    }t
+    }
     
     func prepareCollectionViews() {
         

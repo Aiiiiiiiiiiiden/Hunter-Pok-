@@ -2856,13 +2856,13 @@
                                                                         <rect key="frame" x="0.0" y="0.0" width="700" height="228"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Standard Yield" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="i1g-oC-n22">
-                                                                                <rect key="frame" x="20" y="20" width="121" height="135.5"/>
+                                                                                <rect key="frame" x="20" y="20" width="121" height="21.5"/>
                                                                                 <fontDescription key="fontDescription" name="Quicksand-Bold" family="Quicksand" pointSize="17"/>
                                                                                 <color key="textColor" name="Primary"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LSB-kH-H6E">
-                                                                                <rect key="frame" x="20" y="175.5" width="660" height="32.5"/>
+                                                                                <rect key="frame" x="20" y="61.5" width="660" height="146.5"/>
                                                                                 <fontDescription key="fontDescription" name="Quicksand-Bold" family="Quicksand" pointSize="26"/>
                                                                                 <nil key="textColor"/>
                                                                                 <nil key="highlightedColor"/>
@@ -2893,13 +2893,13 @@
                                                                         <rect key="frame" x="0.0" y="0.0" width="700" height="228"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Standard Gram Per Sales" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kfm-3a-9sz">
-                                                                                <rect key="frame" x="20" y="20" width="208" height="135.5"/>
+                                                                                <rect key="frame" x="20" y="20" width="208" height="21.5"/>
                                                                                 <fontDescription key="fontDescription" name="Quicksand-Bold" family="Quicksand" pointSize="17"/>
                                                                                 <color key="textColor" name="Primary"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EAd-hS-5oG">
-                                                                                <rect key="frame" x="20" y="175.5" width="660" height="32.5"/>
+                                                                                <rect key="frame" x="20" y="61.5" width="660" height="146.5"/>
                                                                                 <fontDescription key="fontDescription" name="Quicksand-Bold" family="Quicksand" pointSize="26"/>
                                                                                 <nil key="textColor"/>
                                                                                 <nil key="highlightedColor"/>
@@ -3590,14 +3590,53 @@
         </scene>
     </scenes>
     <designables>
+        <designable name="0Ih-gl-PQS">
+            <size key="intrinsicContentSize" width="114.5" height="38"/>
+        </designable>
+        <designable name="1pY-xO-NWS">
+            <size key="intrinsicContentSize" width="135" height="39"/>
+        </designable>
+        <designable name="AU5-dA-jLa">
+            <size key="intrinsicContentSize" width="178" height="25"/>
+        </designable>
+        <designable name="Bqi-JW-93y">
+            <size key="intrinsicContentSize" width="149" height="25"/>
+        </designable>
+        <designable name="Bxo-8w-6t2">
+            <size key="intrinsicContentSize" width="100" height="39"/>
+        </designable>
+        <designable name="Co9-md-07m">
+            <size key="intrinsicContentSize" width="-1" height="56"/>
+        </designable>
         <designable name="EdA-8A-drO">
             <size key="intrinsicContentSize" width="304" height="35.5"/>
         </designable>
         <designable name="HqQ-PW-VWI">
             <size key="intrinsicContentSize" width="10" height="10"/>
         </designable>
+        <designable name="JJb-U3-0Ib">
+            <size key="intrinsicContentSize" width="88" height="25"/>
+        </designable>
+        <designable name="Jdh-5A-CAG">
+            <size key="intrinsicContentSize" width="122" height="38"/>
+        </designable>
+        <designable name="Q1K-f1-LWj">
+            <size key="intrinsicContentSize" width="-1" height="65"/>
+        </designable>
         <designable name="TDk-f6-hpK">
             <size key="intrinsicContentSize" width="353" height="35.5"/>
+        </designable>
+        <designable name="b5a-iK-rLm">
+            <size key="intrinsicContentSize" width="178" height="25"/>
+        </designable>
+        <designable name="eCe-pM-wTO">
+            <size key="intrinsicContentSize" width="149" height="25"/>
+        </designable>
+        <designable name="jyq-z7-dec">
+            <size key="intrinsicContentSize" width="88" height="25"/>
+        </designable>
+        <designable name="lX3-Bd-ggn">
+            <size key="intrinsicContentSize" width="-1" height="56"/>
         </designable>
         <designable name="lZq-Nr-sd0">
             <size key="intrinsicContentSize" width="353" height="35.5"/>

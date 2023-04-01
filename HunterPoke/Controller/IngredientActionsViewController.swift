@@ -173,7 +173,7 @@ class IngredientActionsViewController: UIViewController {
             }
             
         } else {
-            chevronImage.rotate180(withDuration: 0.2)
+            chevronImage.rotate180(withDuration: 0.2    )
             UIView.animate(withDuration: 0.2) {
                 actionView.heightConstraint?.constant = self.actionViewHeight
                 rmButton.isHidden = true
